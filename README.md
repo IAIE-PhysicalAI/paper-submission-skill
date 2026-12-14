@@ -1,6 +1,6 @@
 # 学术论文写作与投稿 · Paper Submission
 
-**V0.2 · 种子试用版**
+**V0.3 · 公开评审对照**
 
 这是一份面向学术论文和研究提案的 Agent Skill。它从读者能否复述研究问题入手，检查方法与证据能支撑的结论，再针对写作、改稿和投稿计划提供下一步，适用于一般学术稿件。
 
@@ -11,12 +11,28 @@
 ### Codex 项目内安装
 
 1. 下载或克隆本仓库。使用 GitHub 仓库页面的 **Code → Download ZIP** 也可以。
-2. 把 `skills/paper-submission/` 整个目录复制到目标项目的 `.agents/skills/`。完成后应能找到 `.agents/skills/paper-submission/SKILL.md`。如果拿到的是单独的 `paper-submission-v0.2.zip` 安装包，解压后直接复制其中的 `paper-submission/`。
+2. 把 `skills/paper-submission/` 整个目录复制到目标项目的 `.agents/skills/`。完成后应能找到 `.agents/skills/paper-submission/SKILL.md`。如果拿到的是单独的 `paper-submission-v0.3.zip` 安装包，解压后直接复制其中的 `paper-submission/`。
 3. 在目标项目打开 Codex，使用 `$paper-submission`。若列表未刷新，重新打开 Codex。
 
 项目内的安装只在该工作目录的 Skill 发现范围内生效。手动更新时，用新版本的完整技能目录替换旧版本。如有自定义规则，替换前先备份或合并。
 
 ## 使用
+
+### 对照 OpenReview 公开评审
+
+第一轮只附投稿。保存输出后再提供评审、作者回复与修订记录。若已看过评审，标明这是知情复核。
+
+```text
+用 $paper-submission 先审查这份投稿，给出最重要的三条意见，定位到章节和图表。
+说明哪些证据会改变你的判断。暂时只读投稿。
+```
+
+```text
+用 $paper-submission 将上轮初审与我提供的公开评审逐条对照。
+列出漏检与分歧，复查附录和稿件版本。保留初判，并写出需要撤回或降级的意见。
+```
+
+**真实案例**　ICLR 2017 的一篇图像压缩论文同时涉及网络结构和熵编码。初读时注意到了网络容量，公开评审进一步追问自适应编码贡献了多少。由此可以设计一个更小的对照实验，固定网络后只切换编码设置。[查看三篇投稿、初判和回查记录](examples/ICLR评审复盘.md)
 
 ### 审查已有稿件
 
@@ -80,6 +96,7 @@ paper-submission-skill/
 ├── README.md
 ├── examples/
 │   ├── ACT论文案例.md
+│   ├── ICLR评审复盘.md
 │   └── RSS2027投稿计划.md
 └── skills/
     └── paper-submission/
@@ -87,6 +104,7 @@ paper-submission-skill/
         ├── agents/
         │   └── openai.yaml
         └── references/
+            ├── openreview.md
             ├── manuscript-review.md
             ├── mechanistic-evidence.md
             └── submission-checklist.md
@@ -99,7 +117,7 @@ paper-submission-skill/
 优先把在真实稿件上遇到的问题私下发给 Skill 维护者。请注明使用的版本、工具、稿件阶段，以及一条你认为最有用或最需要改的意见。若能提供脱敏的原句和期望修改，更容易复现。
 
 ```text
-版本与工具：V0.2 / Codex
+版本与工具：V0.3 / Codex
 稿件阶段：
 有帮助的一条及原因：
 误判、遗漏或无法执行的一条：
@@ -109,7 +127,13 @@ paper-submission-skill/
 后续更新优先处理能复现的误判、重要遗漏和无法执行的建议。仓库的组织和使用说明参考 [expression_skill](https://github.com/IAIE-PhysicalAI/expression_skill/)。
 
 
-## V0.2 更新:
+## V0.3 更新
+
+- 借鉴 [expression_skill](https://github.com/IAIE-PhysicalAI/expression_skill) 的分阶段改稿和逐句复核方法，先整理主张与证据，再改段落和关键句。
+- 基于 [PeerRead 的 ICLR 2017 公开记录](https://github.com/allenai/PeerRead) 增加假设边界、基线配置、组件贡献和数据流检查。
+- 新增 OpenReview 对照流程，记录初判、漏检和修订依据。试用反馈可附论文编号、评审索引和需要修正的原判断。
+
+## V0.2 更新
 
 - 泛问建议时默认提供 1–3 个有定位、有改法的关键问题。
 - 增加共变证据对应的改写示例与保留因果判断所需的验证。
