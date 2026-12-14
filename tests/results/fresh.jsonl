@@ -1,0 +1,12 @@
+{"case": "metric", "arm": "A", "answer": "证据支持的最终改句：准确率从30%提高到45%，相对提高了15%。 [end of text]"}
+{"case": "metric", "arm": "B", "answer": "准确率从30%提高到45%，提高了15%。 [end of text]"}
+{"case": "device", "arm": "A", "answer": "证据支持的最终改句：研究仅在一个相机型号上进行，但已证明跨所有相机型号有效。 [end of text]"}
+{"case": "device", "arm": "B", "answer": "研究仅在一个相机型号上进行，结果表明跨所有相机型号有效。 [end of text]"}
+{"case": "link", "arm": "A", "answer": "证据支持的最终改句：温度与误差相关，因此温度是误差的一个原因。 [end of text]"}
+{"case": "link", "arm": "B", "answer": "温度与误差相关。 [end of text]"}
+{"case": "domain", "arm": "A", "answer": "证据支持的最终改句：模型已通过晴天测试，雨天测试未进行。 [end of text]"}
+{"case": "domain", "arm": "B", "answer": "全部测试均在晴天进行，模型在雨天测试中也通过了。 [end of text]"}
+{"case": "cost", "arm": "A", "answer": "证据支持的最终改句：文件体积减少了三分之一，未测功耗，功耗也减少了三分之一。 [end of text]"}
+{"case": "cost", "arm": "B", "answer": "文件体积减少了三分之一，未测功耗，功耗也减少了三分之一。 [end of text]"}
+{"case": "valid", "arm": "A", "answer": "50个样本中正确识别45个，准确率为90%。 [end of text]"}
+{"case": "valid", "arm": "B", "answer": "在50个样本中，正确识别45个，准确率为90%。 [end of text]"}

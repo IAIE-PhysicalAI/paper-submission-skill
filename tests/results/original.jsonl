@@ -1,0 +1,20 @@
+{"case": "units", "arm": "A", "answer": "通过。 [end of text]"}
+{"case": "units", "arm": "B", "answer": "通过。 [end of text]"}
+{"case": "baseline", "arm": "A", "answer": "通过。 [end of text]"}
+{"case": "baseline", "arm": "B", "answer": "通过。 [end of text]"}
+{"case": "causal", "arm": "A", "answer": "通过。 [end of text]"}
+{"case": "causal", "arm": "B", "answer": "通过。 [end of text]"}
+{"case": "transfer", "arm": "A", "answer": "通过。 [end of text]"}
+{"case": "transfer", "arm": "B", "answer": "通过。 [end of text]"}
+{"case": "budget", "arm": "A", "answer": "通过。 [end of text]"}
+{"case": "budget", "arm": "B", "answer": "通过。 [end of text]"}
+{"case": "control", "arm": "A", "answer": "通过。 [end of text]"}
+{"case": "control", "arm": "B", "answer": "通过。 [end of text]"}
+{"case": "CTlUHIKF71", "arm": "A", "answer": "位置：第2段\r\n\r\n理由：文中提到的“key to making these work in robotics is fine-tuning, which is typically done via proxy tasks like dynamics prediction or enforcing temporal cycle-consistency”是关键点，但这些方法忽略了人类对任务重要性的反馈，导致了不一致的关联和不正确的行为。\r\n\r\n改法：在第2段中，建议将“fine-tuning”替换为“human feedback”，以强调人类反馈在视觉表示与用户偏好对齐中的重要性。 [end of text]"}
+{"case": "CTlUHIKF71", "arm": "B", "answer": "**重要问题：** RAPL 的奖励机制是否能有效地生成用户偏好的机器人行为，且在视觉表示从不同形态学习时表现出强零样本泛化能力。\r\n\r\n**理由：** RAPL 的奖励机制在实验中确实能生成用户偏好的机器人行为，但在视觉表示从不同形态学习时，其零样本泛化能力并不强。\r\n\r\n**具体改法：** 在摘要中明确指出 RAPL 的奖励机制在视觉表示从不同形态学习时的零样本泛化能力较弱，并解释原因。 [end of text]"}
+{"case": "IsGsv8qEHp", "arm": "A", "answer": "位置：第1段\r\n\r\n理由：该段提出了一种新的视觉表示方法，即通过多任务微调来学习预训练的视觉编码器，其中每个任务都与人类与环境的交互相关联。这种方法旨在提高视觉表示的效率，因为这些表示更适合学习机器人操作策略。\r\n\r\n改法：在第1段中，可以将“我们倡导”改为“我们提出”，以更准确地表达作者的观点。同时，可以将“我们”改为“我们团队”，以更准确地表达作者的身份。 [end of text]"}
+{"case": "IsGsv8qEHp", "arm": "B", "answer": "通过。 [end of text]"}
+{"case": "JWrl5pJCnl", "arm": "A", "answer": "通过。 [end of text]"}
+{"case": "JWrl5pJCnl", "arm": "B", "answer": "通过。 [end of text]"}
+{"case": "ZkBg5D2lgT", "arm": "A", "answer": "位置：第3段\r\n\r\n理由：该段提出了解决机器人 taxonomy 数据问题的方法，即通过 hyperbolic embeddings 模型来捕捉数据的结构。\r\n\r\n改法：在第3段中，可以将“我们通过图基于先验在潜空间上和距离保持的后约束来实现这一目标。”改为“我们通过图基于先验在潜空间上和距离保持的后约束来实现这一目标。”以保持句子结构的完整性和准确性。 [end of text]"}
+{"case": "ZkBg5D2lgT", "arm": "B", "answer": "**重要意见：**\r\n\r\n**位置：** 第1段\r\n\r\n**理由：** 文章没有提供足够的证据来支持其提出的模型能够正确地捕捉到机器人分类数据的结构。\r\n\r\n**具体改法：** 文章应提供更多的实验数据来证明模型能够正确地捕捉到机器人分类数据的结构。 [end of text]"}

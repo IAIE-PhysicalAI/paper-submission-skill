@@ -6,6 +6,10 @@
 
 [阅读技能](skills/paper-submission/SKILL.md) · [ACT 论文审稿与提纲](examples/ACT论文案例.md) · [提交试用反馈](#试用反馈)
 
+[对照测试与复现](tests/README.md) · [公开评审与触觉案例](examples/公开评审样本.md) · [版本记录](CHANGELOG.md)
+
+当前工作稿含未发布的后续修订。试用新功能时复制本工作稿的完整技能目录。既有 V0.3 发布包对应历史记录中的版本。
+
 ## 安装
 
 ### Codex 项目内安装
@@ -17,6 +21,19 @@
 项目内的安装只在该工作目录的 Skill 发现范围内生效。手动更新时，用新版本的完整技能目录替换旧版本。如有自定义规则，替换前先备份或合并。
 
 ## 使用
+
+### 学习作者风格并接续多轮修改
+
+```text
+用 $paper-submission 根据我提供的两篇终稿学习方法段风格，留一篇验证。
+先改指定段落，保留数字和结论强度。记录我明确采纳的改动。
+把实验版本、仍需核实的意见和下次起点写入项目的 paper-handoff.md。
+```
+
+```text
+用 $paper-submission 接续上次工作，先对照交接记录和最新版表格。
+本轮只修订摘要。失效的旧结论单独标出，列出其他章节的待办。
+```
 
 ### 从一条评审意见改到正文
 
@@ -106,7 +123,10 @@
 ```text
 paper-submission-skill/
 ├── README.md
+├── CHANGELOG.md
+├── tests/
 ├── examples/
+│   ├── 公开评审样本.md
 │   ├── ACT论文案例.md
 │   ├── ACT返修演练.md
 │   ├── ICLR评审复盘.md
@@ -117,6 +137,9 @@ paper-submission-skill/
         ├── agents/
         │   └── openai.yaml
         └── references/
+            ├── handoff.md
+            ├── quick-check.md
+            ├── style.md
             ├── openreview.md
             ├── manuscript-review.md
             ├── mechanistic-evidence.md

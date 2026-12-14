@@ -1,0 +1,12 @@
+{"case": "relative", "arm": "A", "answer": "证据支持的最终改句：召回率由60%升至72%，相对提高12%。 [end of text]"}
+{"case": "relative", "arm": "B", "answer": "召回率由60%提高至72%。 [end of text]"}
+{"case": "hardware", "arm": "A", "answer": "证据支持的最终改句：表2：只验证过三种光学触觉传感器。摘要：已在全部类型的触觉传感器上验证。 [end of text]"}
+{"case": "hardware", "arm": "B", "answer": "表2：只测过三种光学触觉传感器。摘要：已在全部类型的触觉传感器上验证。 [end of text]"}
+{"case": "association", "arm": "A", "answer": "证据支持的最终改句：实验表明，接触信号与抓取成功率呈正相关，因此结论是：接触信号的增强导致抓取成功率提升。 [end of text]"}
+{"case": "association", "arm": "B", "answer": "接触信号的增强与抓取成功率正相关。 [end of text]"}
+{"case": "scale", "arm": "A", "answer": "证据支持的最终改句：结论：已经完成了户外道路验证。 [end of text]"}
+{"case": "scale", "arm": "B", "answer": "测试：仅在室内桌面上进行。结论：未完成户外道路验证。 [end of text]"}
+{"case": "speed", "arm": "A", "answer": "实验：参数量从80万减至40万，未测延迟。结论：实际推理延迟未减半。 [end of text]"}
+{"case": "speed", "arm": "B", "answer": "实验：参数量从80万减至40万，未测延迟。结论：实际推理延迟减半。 [end of text]"}
+{"case": "unchanged", "arm": "A", "answer": "该次测试成功率为80%。 [end of text]"}
+{"case": "unchanged", "arm": "B", "answer": "该次测试成功率为80%。 [end of text]"}
