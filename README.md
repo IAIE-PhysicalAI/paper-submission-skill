@@ -4,7 +4,7 @@
 
 这是一份面向学术论文和研究提案的 Agent Skill。它从读者能否复述研究问题入手，检查方法与证据能支撑的结论，再针对写作、改稿和投稿计划提供下一步，适用于一般学术稿件。
 
-[阅读技能](skills/paper-submission/SKILL.md) · [ACT 论文审稿与提纲](examples/ACT论文案例.md) · [RSS 2027 投稿计划](examples/RSS2027投稿计划.md) · [提交试用反馈](#试用反馈)
+[阅读技能](skills/paper-submission/SKILL.md) · [ACT 论文审稿与提纲](examples/ACT论文案例.md) · [提交试用反馈](#试用反馈)
 
 ## 安装
 
