@@ -11,12 +11,22 @@
 ### Codex 项目内安装
 
 1. 下载或克隆本仓库。使用 GitHub 仓库页面的 **Code → Download ZIP** 也可以。
-2. 把 `skills/paper-submission/` 整个目录复制到目标项目的 `.agents/skills/`。完成后应能找到 `.agents/skills/paper-submission/SKILL.md`。如果拿到的是单独的 `paper-submission-v0.3.zip` 安装包，解压后直接复制其中的 `paper-submission/`。
+2. 把 `skills/paper-submission/` 整个目录复制到目标项目的 `.agents/skills/`。完成后应能找到 `.agents/skills/paper-submission/SKILL.md`。如果拿到的是单独的 `paper-submission-v0.3-revised.zip` 安装包，解压后直接复制其中的 `paper-submission/`。
 3. 在目标项目打开 Codex，使用 `$paper-submission`。若列表未刷新，重新打开 Codex。
 
 项目内的安装只在该工作目录的 Skill 发现范围内生效。手动更新时，用新版本的完整技能目录替换旧版本。如有自定义规则，替换前先备份或合并。
 
 ## 使用
+
+### 从一条评审意见改到正文
+
+```text
+用 $paper-submission 对照审稿意见和论文返修。先定位每条意见对应的主张，
+再查正文、表格和附录。给出修订段落和逐条英文回复。
+请标明哪些改动已经写入稿件，哪些仍需补实验。
+```
+
+**试用例**　ACT 的两张表覆盖六项实机任务，只有两项比较了四个基线。如何把“在所有任务上领先四个基线”改成读者能核实的结论？[复制完整输入，查看改稿和回复示范](examples/ACT返修演练.md)
 
 ### 对照 OpenReview 公开评审
 
@@ -33,6 +43,8 @@
 ```
 
 **真实案例**　ICLR 2017 的一篇图像压缩论文同时涉及网络结构和熵编码。初读时注意到了网络容量，公开评审进一步追问自适应编码贡献了多少。由此可以设计一个更小的对照实验，固定网络后只切换编码设置。[查看三篇投稿、初判和回查记录](examples/ICLR评审复盘.md)
+
+**扩展复盘**　另选 13 篇 ICLR 2017 投稿，用 8 篇补充规则，留出 5 篇检查初判。视觉伺服案例中，初判只追问样本效率，评审还要求比较原版和修改版 VGG。[查看 13 篇初判、评审记录和改法](examples/ICLR扩展复盘.md)
 
 ### 审查已有稿件
 
@@ -65,7 +77,7 @@
 给出每个节点的交付物、负责人待确认项和冻结安排。
 ```
 
-**案例:** 对于RSS 2027 会议，若获邀执行 Extension Charter，全文截止为北京时间 2027 年 4 月 17 日 19:59，补充材料截止为 4 月 20 日 19:59。示例安排在全文截止前两小时交第一版，留出时间下载核对。[查看官方来源、时区换算和分工表](examples/RSS2027投稿计划.md)
+核对当前征稿页时，分别列出摘要、全文与补充材料截止时间，并标明哪些时间是团队预留的缓冲。
 
 ### 优化末行与结论留白
 
@@ -96,8 +108,9 @@ paper-submission-skill/
 ├── README.md
 ├── examples/
 │   ├── ACT论文案例.md
+│   ├── ACT返修演练.md
 │   ├── ICLR评审复盘.md
-│   └── RSS2027投稿计划.md
+│   └── ICLR扩展复盘.md
 └── skills/
     └── paper-submission/
         ├── SKILL.md
@@ -107,6 +120,7 @@ paper-submission-skill/
             ├── openreview.md
             ├── manuscript-review.md
             ├── mechanistic-evidence.md
+            ├── revision.md
             └── submission-checklist.md
 ```
 
@@ -128,6 +142,8 @@ paper-submission-skill/
 
 
 ## V0.3 更新
+
+- 增加[成稿与返修流程](skills/paper-submission/references/revision.md)，从同一工作稿逐项核实修改、回复与待办。新增 13 篇 ICLR 扩展案例和 ACT 返修演练。
 
 - 借鉴 [expression_skill](https://github.com/IAIE-PhysicalAI/expression_skill) 的分阶段改稿和逐句复核方法，先整理主张与证据，再改段落和关键句。
 - 基于 [PeerRead 的 ICLR 2017 公开记录](https://github.com/allenai/PeerRead) 增加假设边界、基线配置、组件贡献和数据流检查。
