@@ -27,12 +27,12 @@ for file in [Path('README.md'), Path('CHANGELOG.md'), *Path('examples').glob('*.
             assert anchor in [x.lower().replace(' ', '-') for x in headings], link
 for ref in (skill/'references').glob('*.md'):
     assert 'references/'+ref.name in source, ref
-for run, count in [('original',10),('short',6),('holdout',6),('recheck',6),('fresh',6)]:
+for run, count in [('original',10),('short',6),('holdout',6),('recheck',6),('fresh',6),('act',2)]:
     rows = [json.loads(line) for line in (Path('tests/results')/(run+'.jsonl')).read_text(encoding='utf8').splitlines()]
     cases = {r['case'] for r in rows}
     assert len(cases) == count and len(rows) == 2*count, run
     assert {(r['case'],r['arm']) for r in rows if r['answer'].strip()} == {(c,a) for c in cases for a in 'AB'}
-print('Version, links, reference routing and 34 output pairs checked.')
+print('Version, links, reference routing and 36 output pairs checked.')
 if args.package:
     files = [skill/'SKILL.md', skill/'agents/openai.yaml', *sorted((skill/'references').glob('*.md'))]
     with zipfile.ZipFile(args.package, 'x') as out:

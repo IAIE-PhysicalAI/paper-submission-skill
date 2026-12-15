@@ -1,14 +1,47 @@
 # 学术论文写作与投稿 · Paper Submission
 
-**V0.3 · 公开评审对照**
+**V0.3 · 试用工作稿**
 
-这是一份面向学术论文和研究提案的 Agent Skill。它从读者能否复述研究问题入手，检查方法与证据能支撑的结论，再针对写作、改稿和投稿计划提供下一步，适用于一般学术稿件。
+把一条论文结论追溯到具体表格、实验条件和原始数据。适合准备初稿、核对投稿 PDF、整理审稿意见和写英文回复的研究者。
 
-[阅读技能](skills/paper-submission/SKILL.md) · [ACT 论文审稿与提纲](examples/ACT论文案例.md) · [提交试用反馈](#试用反馈)
+[查看技能](skills/paper-submission/SKILL.md) · [真实论文改稿](examples/ACT计数复核.md) · [同稿盲评](tests/gray.md) · [版本记录](CHANGELOG.md)
 
-[对照测试与复现](tests/README.md) · [公开评审与触觉案例](examples/公开评审样本.md) · [版本记录](CHANGELOG.md)
+## 一分钟试用
 
-当前工作稿含未发布的后续修订。试用新功能时复制本工作稿的完整技能目录。既有 V0.3 发布包对应历史记录中的版本。
+在安装了技能的项目里，附上论文后输入下面的请求。
+
+```text
+用 $paper-submission 核对摘要中最强的一条结论。
+请找出对应的实验和表格，给出能直接替换的最小改句。
+如果正文已经回答了问题，指出位置。其他段落只列待办。
+```
+
+## 一次真实的改稿
+
+ACT 论文报告了六项实机任务。表 I 列出两项，表 II 有四个任务名。表 II 表注和下一页正文却都把剩余任务写成三项。
+
+| 位置 | 核查后怎么改 |
+| --- | --- |
+| 第 8 页表 II 表注 | remaining **3** → remaining **4** |
+| 第 9 页 V-C | **3** remaining → **4** remaining |
+| 第 16 页图 10 | 保留 **5**。该图仅展示部分任务的观测图像 |
+
+[原文、逐处差异和复现实验](examples/ACT计数复核.md) · [如何把实验结果整理成提纲](examples/ACT论文案例.md) · [逐条回复评审](examples/ACT返修演练.md)
+
+## 选择审查方式
+
+| 当前工作 | 先核对什么 | 交付 |
+| --- | --- | --- |
+| 确定贡献 | 最近前作与实验条件 | [创新性、引用和统计核查](skills/paper-submission/references/evidence-audit.md) |
+| 检查机器人或 VLA 实验 | 区分读出、动作和干预 | [机制证据与触觉案例](examples/公开评审样本.md) |
+| 修订已有论文 | 复查附录、原始数值和作者新改动 | [逐项返修](skills/paper-submission/references/revision.md) |
+| 多轮协作 | 核对工作稿版本、授权范围和旧决定 | [交接记录](skills/paper-submission/references/handoff.md) |
+
+## 哪些效果已经测过
+
+- **语料筛查**。对 3,439 篇稿件的 12,733 条记录做关键词统计，其中 111 篇是机器人方向候选稿件。另对两篇触觉论文的部分评审和回复做了人工回查。[筛选方法与局限](examples/公开评审样本.md)
+- **模型试验**。前期 34 组本地对照中，新短题上通用提示答对 1/6，简化规则答对 2/6。样本量小，尚缺真实用户盲评。下方 ACT 案例另外检验修错和保护正确文本。[实验报告](tests/README.md) · [ACT 对照](examples/ACT计数复核.md)
+- **安装版本**。工作稿包含尚未正式发布的审核与交接功能。使用本页全部功能请复制当前工作稿的完整技能目录。旧版安装包对应历史版本。
 
 ## 安装
 
@@ -117,37 +150,6 @@
 | 检查证据 | 关键主张及对应证据、适用范围、最需要补的验证 |
 | 按任务交付 | 有定位的审稿意见、可替换文本、提纲或投稿倒排表 |
 | 回读 | 核对实质修改涉及的章节和图表，标明仍需作者确认的信息 |
-
-## 文件
-
-```text
-paper-submission-skill/
-├── README.md
-├── CHANGELOG.md
-├── tests/
-├── examples/
-│   ├── 公开评审样本.md
-│   ├── ACT论文案例.md
-│   ├── ACT返修演练.md
-│   ├── ICLR评审复盘.md
-│   └── ICLR扩展复盘.md
-└── skills/
-    └── paper-submission/
-        ├── SKILL.md
-        ├── agents/
-        │   └── openai.yaml
-        └── references/
-            ├── handoff.md
-            ├── quick-check.md
-            ├── style.md
-            ├── openreview.md
-            ├── manuscript-review.md
-            ├── mechanistic-evidence.md
-            ├── revision.md
-            └── submission-checklist.md
-```
-
-`SKILL.md` 记录版本和主流程，参考文件按任务读取。`agents/openai.yaml` 提供 Codex 的展示名称与起始提示。完整审核需要能读取稿件的环境，核对当届要求时需要可访问的官方来源或作者提供的通知。
 
 ## 试用反馈
 
