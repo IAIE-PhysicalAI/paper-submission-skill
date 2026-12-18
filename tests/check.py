@@ -14,7 +14,7 @@ source = (skill/'SKILL.md').read_text(encoding='utf8')
 version = re.search(r'version: "([^"]+)"', source)[1]
 assert 'V'+version in Path('README.md').read_text(encoding='utf8').splitlines()[2]
 assert 'V'+version in Path('CHANGELOG.md').read_text(encoding='utf8')
-for file in [Path('README.md'), Path('CHANGELOG.md'), Path('BEST_PRACTICES.md'), *Path('examples').glob('*.md'),
+for file in [Path('README.md'), Path('CHANGELOG.md'), *Path('best-practices').rglob('*.md'), *Path('examples').glob('*.md'),
              *Path('tests').glob('*.md'), *skill.rglob('*.md')]:
     content = file.read_text(encoding='utf8')
     assert content.count('```') % 2 == 0, file
@@ -26,7 +26,13 @@ for file in [Path('README.md'), Path('CHANGELOG.md'), Path('BEST_PRACTICES.md'),
             headings = re.findall(r'^#+ (.+)$', dest.read_text(encoding='utf8'), re.M)
             assert anchor in [x.lower().replace(' ', '-') for x in headings], link
 for ref in (skill/'references').glob('*.md'):
-    assert 'references/'+ref.name in source, ref
+    assert ref.relative_to(skill).as_posix() in source, ref
+assert 'references/figures/README.md' in source
+for folder in (Path('best-practices'), skill/'references/figures'):
+    index = (folder/'README.md').read_text(encoding='utf8')
+    for page in folder.glob('*.md'):
+        if page.name != 'README.md':
+            assert f']({page.name})' in index, page
 for run, count in [('original',10),('short',6),('holdout',6),('recheck',6),('fresh',6),('act',2)]:
     rows = [json.loads(line) for line in (Path('tests/results')/(run+'.jsonl')).read_text(encoding='utf8').splitlines()]
     cases = {r['case'] for r in rows}
@@ -34,7 +40,7 @@ for run, count in [('original',10),('short',6),('holdout',6),('recheck',6),('fre
     assert {(r['case'],r['arm']) for r in rows if r['answer'].strip()} == {(c,a) for c in cases for a in 'AB'}
 print('Version, links, reference routing and 36 output pairs checked.')
 if args.package:
-    files = [skill/'SKILL.md', skill/'agents/openai.yaml', *sorted((skill/'references').glob('*.md'))]
+    files = [skill/'SKILL.md', skill/'agents/openai.yaml', *sorted((skill/'references').rglob('*.md'))]
     with zipfile.ZipFile(args.package, 'x') as out:
         for path in files:
             info = zipfile.ZipInfo(path.relative_to('skills').as_posix())

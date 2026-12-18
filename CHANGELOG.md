@@ -2,7 +2,7 @@
 
 ## 未发布 · V0.3 后续修订
 
-- 新增仓库级 [Best Practices](BEST_PRACTICES.md)，整理公开评审复盘、双 Skill 同题比较和作者风格验收。
+- 新增仓库级 [Best Practices](best-practices/README.md)，整理公开评审复盘、双 Skill 同题比较和作者风格验收。
 - 新增独立科研绘图指南，覆盖动机图、方法图和实验图，附视觉触觉构图演练。
 
 - 增加 ACT 计数复核、统计与创新性核查、盲评工具和材料。许可证待组织确认。

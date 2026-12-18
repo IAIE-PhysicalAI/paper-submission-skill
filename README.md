@@ -10,11 +10,11 @@
 
 先让模型独立审稿，再对照 OpenReview 找出漏检。把同一份材料交给两个 Skill 分别处理，观察哪些改动改善了表达，哪些损伤了原意。每次只改一条规则，再用新稿验证。
 
-[阅读完整实践指南：评审对照、双 Skill 实验、作者文风保留与复测](BEST_PRACTICES.md)
+[阅读完整实践指南：评审对照、双 Skill 实验、作者文风保留与复测](best-practices/README.md)
 
 ## 科研绘图与审图
 
-[阅读绘图指南：Motivation Figure 与 Methodology Figure](skills/paper-submission/references/figure-design.md)
+[阅读绘图指南：Motivation Figure 与 Methodology Figure](skills/paper-submission/references/figures/README.md)
 
 动机图用一组可核对的观察引出研究问题。方法图沿推理路径标出关键操作，单独说明训练信息。指南包含 ResNet、ACT 原图导读、视觉触觉抓取草图、英文图注和投稿前检查表。
 
