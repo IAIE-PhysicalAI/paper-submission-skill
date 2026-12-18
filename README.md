@@ -18,8 +18,6 @@
 
 [13 个原文图例](skills/paper-submission/references/figures/gallery.md) · [改前改后与可编辑 SVG](examples/figures/README.md) · [配色、布局与导出](skills/paper-submission/references/figures/visual-system.md)
 
-![视觉触觉可靠性门控概念图](examples/figures/method.png)
-
 [阅读绘图指南：Motivation Figure 与 Methodology Figure](skills/paper-submission/references/figures/README.md)
 
 动机图用一组可核对的观察引出研究问题。方法图沿推理路径标出关键操作，单独说明训练信息。指南包含 ResNet、ACT 原图导读、视觉触觉抓取草图、英文图注和投稿前检查表。
