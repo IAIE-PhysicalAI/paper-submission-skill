@@ -14,7 +14,7 @@ source = (skill/'SKILL.md').read_text(encoding='utf8')
 version = re.search(r'version: "([^"]+)"', source)[1]
 assert 'V'+version in Path('README.md').read_text(encoding='utf8').splitlines()[2]
 assert 'V'+version in Path('CHANGELOG.md').read_text(encoding='utf8')
-for file in [Path('README.md'), Path('CHANGELOG.md'), *Path('examples').glob('*.md'),
+for file in [Path('README.md'), Path('CHANGELOG.md'), Path('BEST_PRACTICES.md'), *Path('examples').glob('*.md'),
              *Path('tests').glob('*.md'), *skill.rglob('*.md')]:
     content = file.read_text(encoding='utf8')
     assert content.count('```') % 2 == 0, file
