@@ -11,6 +11,9 @@
 
 ## 按任务选读
 
+- [科研图例库](gallery.md) · 13 个原文图号，含 Teaser、定性结果与消融。
+- [视觉规范与导出模板](visual-system.md) · 配色、字号、布局、箭头和 SVG、PDF、PNG 导出。
+
 - [动机图](motivation.md) · 构造最小对照，用观察引出研究问题。
 - [方法图](methodology.md) · 画清推理路径和训练分支，突出关键操作。
 - [实验图](experiment.md) · 选择图型，核查指标、误差线和比较条件。

@@ -37,7 +37,7 @@ metadata:
 
 ## 按请求选工作方式
 
-- **画图、审图、Motivation Figure 或 Methodology Figure**：读取 [科研绘图与审图](references/figures/README.md)。按图型选读对应子页，交付前读核查清单。从零设计时给出分面草图、素材清单、视觉编码和候选图注。审图时按具体面板定位，核对原始证据及训练与推理条件。
+- **画图、审图、Motivation Figure 或 Methodology Figure**：读取 [科研绘图与审图](references/figures/README.md)。按图型选读对应子页，交付前读核查清单。从零设计时给出分面草图、素材清单、视觉编码和候选图注。需要实际出图时参考 [导出模板](references/figures/visual-system.md)，按用户数据选择图型并检查最终文件。审图时按具体面板定位，核对原始证据及训练与推理条件。
 
 - **OpenReview 投稿、公开评审对照或复盘**：读取 [公开评审对照](references/openreview.md) 和 [写作与审稿检查](references/manuscript-review.md)。先保留初审原文，再查公开反馈。已收到评审并要求返修时直接按意见核查。只要求独立审稿时停在初审。
 
