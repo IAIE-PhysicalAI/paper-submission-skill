@@ -6,6 +6,18 @@
 
 [查看技能](skills/paper-submission/SKILL.md) · [真实论文改稿](examples/ACT计数复核.md) · [同稿盲评](tests/gray.md) · [版本记录](CHANGELOG.md)
 
+## 科研绘图 Best Practices
+
+[阅读绘图指南：Motivation Figure 与 Methodology Figure](skills/paper-submission/references/figure-best-practices.md)
+
+动机图用一组可核对的观察引出研究问题。方法图沿推理路径标出关键操作，单独说明训练信息。指南包含 ResNet、ACT 原图导读、视觉触觉抓取草图、英文图注和投稿前检查表。
+
+```text
+用 $paper-submission 根据我的引言、方法和实验素材设计两张图。
+动机图给出最小对照和逐面板素材，方法图标清输入、关键操作、训练与推理路径。
+分别给出草图、英文图注和需要补充的材料。把设想和实测结果分开标注。
+```
+
 ## 一分钟试用
 
 在安装了技能的项目里，附上论文后输入下面的请求。
