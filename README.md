@@ -25,8 +25,6 @@
 
 [阅读完整实践指南：评审对照、双 Skill 实验、作者文风保留与复测](best-practices/README.md)
 
-[实测：普通提示、日东的表达 Skill 与论文 Skill](best-practices/paired-study.md) · 三组同题，附原始输出和修改差异。
-
 ## 科研绘图与审图
 
 [13 个原文图例](skills/paper-submission/references/figures/gallery.md) · [改前改后与可编辑 SVG](examples/figures/README.md) · [配色、布局与导出](skills/paper-submission/references/figures/visual-system.md)
@@ -188,14 +186,11 @@ ACT 论文报告了六项实机任务。表 I 列出两项，表 II 有四个任
 希望它怎么判断或交付：
 ```
 
-后续更新优先处理能复现的误判、重要遗漏和无法执行的建议。仓库的组织和使用说明参考 [expression_skill](https://github.com/IAIE-PhysicalAI/expression_skill/)。
-
+后续更新优先处理能复现的误判、重要遗漏和无法执行的建议。
 
 ## V0.3 更新
 
 - 增加[成稿与返修流程](skills/paper-submission/references/revision.md)，从同一工作稿逐项核实修改、回复与待办。新增 13 篇 ICLR 扩展案例和 ACT 返修演练。
-
-- 借鉴 [expression_skill](https://github.com/IAIE-PhysicalAI/expression_skill) 的分阶段改稿和逐句复核方法，先整理主张与证据，再改段落和关键句。
 - 基于 [PeerRead 的 ICLR 2017 公开记录](https://github.com/allenai/PeerRead) 增加假设边界、基线配置、组件贡献和数据流检查。
 - 新增 OpenReview 对照流程，记录初判、漏检和修订依据。试用反馈可附论文编号、评审索引和需要修正的原判断。
 
