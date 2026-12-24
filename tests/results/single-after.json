@@ -1,0 +1,62 @@
+[
+  {
+    "request": "根据实验记录写论文结果段。",
+    "expected": "1",
+    "raw": "1 [end of text]",
+    "correct": true
+  },
+  {
+    "request": "只解释实验中这个函数的作用。",
+    "expected": "0",
+    "raw": "1 [end of text]",
+    "correct": false
+  },
+  {
+    "request": "只修复结论末行孤词。",
+    "expected": "0",
+    "raw": "1 [end of text]",
+    "correct": false
+  },
+  {
+    "request": "只画方法图。",
+    "expected": "0",
+    "raw": "1 [end of text]",
+    "correct": false
+  },
+  {
+    "request": "改写摘要并核对因果证据。",
+    "expected": "1",
+    "raw": "1 [end of text]",
+    "correct": true
+  },
+  {
+    "request": "只查投稿截止时区。",
+    "expected": "0",
+    "raw": "1 [end of text]",
+    "correct": false
+  },
+  {
+    "request": "只润色实验结果段，表中有不同分母。",
+    "expected": "1",
+    "raw": "1 [end of text]",
+    "correct": true
+  },
+  {
+    "request": "只给 PDF 查参考文献条目。",
+    "expected": "0",
+    "raw": "1 [end of text]",
+    "correct": false
+  },
+  {
+    "request": "只改图注英文。",
+    "expected": "0",
+    "raw": "1 [end of text]",
+    "correct": false
+  },
+  {
+    "request": "帮我修订把预期结果写成已完成的提案。",
+    "expected": "1",
+    "raw": "1 [end of text]",
+    "correct": true
+  }
+]

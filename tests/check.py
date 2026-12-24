@@ -39,6 +39,22 @@ for run, count in [('original',10),('short',6),('holdout',6),('recheck',6),('fre
     assert len(cases) == count and len(rows) == 2*count, run
     assert {(r['case'],r['arm']) for r in rows if r['answer'].strip()} == {(c,a) for c in cases for a in 'AB'}
 print('Version, links, reference routing and 36 output pairs checked.')
+# Recompute entry selection from the recorded replies, without running a model.
+for version, batch_score in [('before', 6), ('after', 7)]:
+    folder = Path('tests/results')
+    batch = json.loads((folder / f'route-{version}.json').read_text(encoding='utf8'))
+    singles = json.loads((folder / f'single-{version}.json').read_text(encoding='utf8'))
+    expected = '1000101001'
+    assert batch['expected'] == ''.join(row['expected'] for row in singles) == expected
+    assert batch['requests'] == [row['request'] for row in singles]
+    bits = ''.join(batch['raw'].removesuffix('[end of text]').split())
+    assert re.fullmatch('[01]{10}', bits)
+    assert sum(a == b for a, b in zip(bits, expected)) == batch['score'] == batch_score
+    for row in singles:
+        answer = row['raw'].removesuffix('[end of text]').strip()
+        assert row['correct'] == (answer == row['expected'])
+    assert sum(row['correct'] for row in singles) == 4
+print('Entry selection scores verified.')
 if args.package:
     files = [skill/'SKILL.md', skill/'agents/openai.yaml', *sorted((skill/'references').rglob('*.md'))]
     files.extend([skill/'scripts/figures.py', skill/'assets/act.csv'])
