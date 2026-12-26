@@ -116,5 +116,38 @@ class Edits(unittest.TestCase):
             self.assertNotEqual(cli("check_edit.py", invalid).returncode, 0)
 
 
+class Release(unittest.TestCase):
+    def test_regression(self):
+        cases = json.loads((ROOT / "tests/fixtures/v04.json").read_text(encoding="utf8"))
+        self.assertEqual(len({case["id"] for case in cases}), 24)
+        flags = {"vase":"scope", "amber":"causal", "dune":"percentage_points",
+                 "olive":"scope", "flint":"causal", "chalk":"causal"}
+        for item in cases:
+            with self.subTest(case=item["id"]):
+                choice = plan(item["request"])
+                self.assertEqual(choice["mode"], "writing" if item["writing"] else "specialist")
+                for path in choice["read"]:
+                    self.assertTrue((SKILL / path).is_file())
+                if "source" in item:
+                    found = checks(item["source"], item["source"])
+                    if item["id"] in flags:
+                        self.assertIn(flags[item["id"]], found)
+                    else:
+                        self.assertFalse(found)
+
+    def test_model_record(self):
+        folder = ROOT / "tests/results"
+        batch = json.loads((folder / "route-v04.json").read_text(encoding="utf8"))
+        singles = json.loads((folder / "single-v04.json").read_text(encoding="utf8"))
+        self.assertEqual([r["request"] for r in singles], batch["requests"])
+        self.assertEqual(batch["expected"], "1000101001")
+        self.assertEqual(batch["expected"], "".join(r["expected"] for r in singles))
+        bits = "".join(batch["raw"].removesuffix("[end of text]").split())
+        self.assertEqual(len(bits), 10)
+        self.assertEqual(sum(a == b for a, b in zip(bits, batch["expected"])), 7)
+        self.assertEqual(sum(r["raw"].removesuffix("[end of text]").strip() == r["expected"]
+                             for r in singles), 8)
+
+
 if __name__ == "__main__":
     unittest.main()

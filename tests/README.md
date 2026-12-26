@@ -1,4 +1,16 @@
-# V0.3 工作稿测试与复现
+# V0.4 验证与复现
+
+- 在同一台 Windows 电脑使用下文 Qwen2.5 1.5B Q4_K_M，温度 0，种子 42。用 [逐题](route_single.py) 和 [整组](routing.py) 比较 bf7d194 与 1a86c57 的入口。逐题 [4/10](results/single-after.json) → [8/10](results/single-v04.json)，整组 [7/10](results/route-after.json) → [7/10](results/route-v04.json)。十题参与多次调试。只测系统提示下的选择，不代表执行效果。仍会误选孤词和时区。小模型只读入口时仍可能保留错误因果或扩大范围。
+- [另一个会话编写的 24 个请求](fixtures/v04.json)在 RC1 成包前封存。用本地 route.py 按 writing / specialist 严格计分，未决也计错。首次 13/24（10 未决，1 误判）。改进跨句、否定、英文和专项识别后复测 24/24。此时已是回归集，不能推算新题准确率。
+- 另一个会话使用 RC1 解压目录，仅取请求和原文，完成[八段改写](results/rc-edits.json)。逐一对照 check 字段，八项核心事实要求均得到保留或纠正。此处只归档替换段落。AI 自评，无人类盲评，未用这八段比较旧版。正式版用原文自查，六条问题均有相应提示，两条正确对照未报警。工具不替代对改句的语义判断。
+- [四篇公开评审](../examples/ICLR版本回查.md)用于发现漏项。另用本机 ACT v1 原文复核两处任务计数，以及第 16 页不应修改的数字。原始论文、模型与实验目录均不打包。
+
+在仓库根目录用 Python 3.10+ 运行下列命令。第二条要求新文件名，解压到临时目录后会再跑一次行为测试。测试包含历史失败、正反例和命令行校验。小模型复跑指令见[维护指南](../best-practices/architecture.md)，旧版用 bf7d194，新版用 v0.4。
+
+    python tests/check.py
+    python tests/check.py --package paper-submission-v0.4.zip
+
+## V0.3 历史记录
 
 新增 [ACT 计数复核](../examples/ACT计数复核.md) 两组，累计 36 组。[准备盲评与反馈](gray.md)
 

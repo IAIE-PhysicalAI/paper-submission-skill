@@ -2,6 +2,9 @@
 
 ## V0.4
 
+- [验证与复现](tests/README.md) · [版本源码](https://github.com/IAIE-PhysicalAI/paper-submission-skill/tree/v0.4)。原有安装路径保持不变。
+- [独立安装包](releases/paper-submission-v0.4.zip) SHA256 为 1a3716264b767a3417e56b688cb97db560774447fd42116c19830d52c10b2412。
+
 - 精简入口，补充中英文任务判断与本地改句检查。改实验结论时对照主体、数字、限制、比较范围和因果，区分汇总与等权。
 - 增加[四篇公开评审回查](examples/ICLR版本回查.md)、文风反例、组合请求测试和安装包复测。继承下列 V0.3 标签之后的修订。
 

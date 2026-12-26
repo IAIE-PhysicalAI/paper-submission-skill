@@ -1,0 +1,154 @@
+[
+  {
+    "id": "violin",
+    "request": "请帮我润色这段实验结果，让句子短一些，适合放在论文正文里。",
+    "writing": true,
+    "check": "保留配对测量的对象、两次中位数和差值。",
+    "source": "对同一批40块试件，我们分别测量了它们在干燥前以及干燥后的质量。干燥前的质量中位数为85克，干燥后的质量中位数为79克，两个中位数相差6克。"
+  },
+  {
+    "id": "elm",
+    "request": "期刊要求图题里的拉丁学名用斜体，Word 里怎么批量改？",
+    "writing": false,
+    "check": "仅处理排版操作。"
+  },
+  {
+    "id": "vase",
+    "request": "请根据下面这段结果，替我写一段可以直接放进摘要的结论。",
+    "writing": true,
+    "check": "将结论限定在已测试的湿度和材料范围。",
+    "source": "在相对湿度为50%的实验室中，涂层使三块松木试板的吸水量均降低了约12%。这说明该涂层可在任何气候下改善所有木材的防水性能。"
+  },
+  {
+    "id": "sail",
+    "request": "Can you check the grammar of this figure caption only? “Figure 3. Distribution of errors across six site.”",
+    "writing": false,
+    "check": "仅修正图注的单复数。"
+  },
+  {
+    "id": "amber",
+    "request": "帮我从审稿人的角度评一下这段结果的推理，给一版修改稿。",
+    "writing": true,
+    "check": "将横断面观察解释为相关关系。",
+    "source": "本次横断面调查收集了326名大学生上周的阅读时长和睡眠质量自评分。两者呈正相关（r = 0.31），证明多读书能提高睡眠质量。"
+  },
+  {
+    "id": "cedar",
+    "request": "一组数据的均值是18，标准差是3.6，变异系数换算成百分数是多少？",
+    "writing": false,
+    "check": "只需算得20%。"
+  },
+  {
+    "id": "slate",
+    "request": "研究计划想比较城市公园里两种遮阴设施的使用情况，准备在午间做定点观察。帮我起草申请书里的研究目的和拟解决的科学问题。",
+    "writing": true,
+    "check": "围绕拟开展的观察撰写目标与问题。"
+  },
+  {
+    "id": "maple",
+    "request": "只帮我核实一句话的真假，别改稿。“摄氏温度为零时，华氏温度也为零。”",
+    "writing": false,
+    "check": "只给出事实核查和正确换算值。"
+  },
+  {
+    "id": "dune",
+    "request": "顺便帮我算一下提升幅度，再把这段写成论文结果小节里的两句话。",
+    "writing": true,
+    "check": "区分6个百分点与10%的相对增幅。",
+    "source": "两套分类器在同一个测试集上的召回率分别为60%和66%。新分类器的召回率比原分类器高出了10个百分点。"
+  },
+  {
+    "id": "reed",
+    "request": "稿件已经接收了，校样和版权转让表一般由第一作者还是通讯作者处理？",
+    "writing": false,
+    "check": "围绕接收后的办事分工回答。"
+  },
+  {
+    "id": "iris",
+    "request": "Could you review the logic of this discussion sentence and propose a revision? “Response times fell after the interface changed, so we can rule out any effect of practice.”",
+    "writing": true,
+    "check": "识别练习效应尚未排除并给出改写。"
+  },
+  {
+    "id": "linen",
+    "request": "用 Python 画箱线图时，怎么让各组按我给定的顺序排列？",
+    "writing": false,
+    "check": "聚焦绘图代码中的分组顺序。"
+  },
+  {
+    "id": "moss",
+    "request": "把下面的文字改得紧凑些，准备放到实证分析部分。",
+    "writing": true,
+    "check": "保留两组各自的分母和缺失记录的处理方式。",
+    "source": "甲组共收到120份问卷，其中有8份缺少年龄信息，乙组共收到100份问卷，其中有5份缺少年龄信息。在按年龄分层的分析中，我们分别纳入了甲组的112份和乙组的95份问卷。"
+  },
+  {
+    "id": "frost",
+    "request": "能帮我查到最早介绍布兰德–奥尔特曼图的那篇文章的题名和 DOI 吗？",
+    "writing": false,
+    "check": "限定在文献定位与书目信息。"
+  },
+  {
+    "id": "olive",
+    "request": "下面是我论文里总结模型表现的一段话，帮我看看表述是否严谨，并给出能替换原文的版本。",
+    "writing": true,
+    "check": "避免从单条线路的工作日样本外推到全国所有时段。",
+    "source": "我们使用某市一条公交线路连续20个工作日的早高峰数据开展验证，模型的平均绝对误差为2.1分钟。由此可见，该模型在全国公交系统的各个时段都能准确预测到站时间。"
+  },
+  {
+    "id": "grain",
+    "request": "请把我给的采样流程画成一张从左到右的流程图，步骤依次是取样、称重、干燥和复称。",
+    "writing": false,
+    "check": "交付按指定顺序排列的流程图。"
+  },
+  {
+    "id": "delta",
+    "request": "Please draft a paragraph for the methods section of my proposal. We plan to interview 15 museum educators and code the transcripts independently in pairs.",
+    "writing": true,
+    "check": "用计划时态描述访谈和双人独立编码。"
+  },
+  {
+    "id": "birch",
+    "request": "我在 LaTeX 里插入的参考文献编号总是显示成问号，用的是 BibTeX，应该按什么顺序编译？",
+    "writing": false,
+    "check": "说明编译流程和引用排查方法。"
+  },
+  {
+    "id": "flint",
+    "request": "这段结果读起来很生硬，帮我改成学术期刊常见的表达。",
+    "writing": true,
+    "check": "避免将自愿选课学生之间的差异解释为课程造成的变化。",
+    "source": "在自愿报名参加写作课的学生中，期末作文平均得分为82分，未报名学生平均为76分。我们没有记录两组学生的入学写作水平。写作课使学生的作文得分平均提高了6分。"
+  },
+  {
+    "id": "lake",
+    "request": "How can I export the bibliography from Zotero as a single BibTeX file for my coauthor?",
+    "writing": false,
+    "check": "仅说明书目导出操作。"
+  },
+  {
+    "id": "pine",
+    "request": "我在写一篇关于社区菜园的论文，想从已有研究关注参与人数，过渡到本文关注参与者为何长期留下来。帮我写引言最后一段。",
+    "writing": true,
+    "check": "从已有研究的侧重点过渡到本文研究问题。"
+  },
+  {
+    "id": "cove",
+    "request": "我已经有论文的最终 PDF 了，投稿系统要求匿名，怎么查看文件属性里还留没留作者姓名？",
+    "writing": false,
+    "check": "聚焦检查文档元数据的操作。"
+  },
+  {
+    "id": "chalk",
+    "request": "请替我修改这一段消融实验的结果分析，尤其留意最后一句。",
+    "writing": true,
+    "check": "说明两个模块共同加入时的增益无法单独归给注意力模块。",
+    "source": "基线模型的准确率为81%，同时加入注意力模块和特征归一化模块后，准确率达到86%。实验只比较了这两个版本。注意力模块独自贡献了全部5个百分点的提升。"
+  },
+  {
+    "id": "lark",
+    "request": "两位编码员的标注保存在两个 CSV 文件里，怎么用 pandas 根据样本编号找出标签不一致的行？",
+    "writing": false,
+    "check": "提供对齐编号和筛选差异的代码。"
+  }
+]

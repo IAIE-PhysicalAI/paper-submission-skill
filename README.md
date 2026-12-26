@@ -1,6 +1,6 @@
 # 学术论文写作与投稿 · Paper Submission
 
-**V0.4 · RC1 试用版**
+**V0.4** · [验证记录](tests/README.md) · [下载独立安装包](releases/paper-submission-v0.4.zip)
 
 把一条论文结论追溯到具体表格、实验条件和原始数据。适合准备初稿、核对投稿 PDF、整理审稿意见和写英文回复的研究者。
 
@@ -8,7 +8,7 @@
 
 ## 工作流程
 
-**确认交付物 → 选择约束 → 组织材料 → 按范围执行 → 回读交付**
+**确定交付物 → 按需选读 → 核对证据 → 局部修改 → 复核最终稿**
 
 写论文时，准备阶段加载一次文体规则，随后在提纲、正文和终稿中分别核对。单独画图、修排版或查截止时间时，直接进入对应专项。
 
@@ -74,14 +74,14 @@ ACT 论文报告了六项实机任务。表 I 列出两项，表 II 有四个任
 
 - **语料筛查**。对 3,439 篇稿件的 12,733 条记录做关键词统计，其中 111 篇是机器人方向候选稿件。另对两篇触觉论文的部分评审和回复做了人工回查。[筛选方法与局限](examples/公开评审样本.md)
 - **模型试验**。前期 34 组本地对照中，新短题上通用提示答对 1/6，简化规则答对 2/6。样本量小，尚缺真实用户盲评。下方 ACT 案例另外检验修错和保护正确文本。[实验报告](tests/README.md) · [ACT 对照](examples/ACT计数复核.md)
-- **V0.4 试用**。旧版十题逐题判断 4/10，本版 [8/10](tests/results/single-v04.json)，整组仍为 [7/10](tests/results/route-v04.json)。开发题使用 Qwen2.5 1.5B，只测入口提示。完整技能含[本地核对工具](skills/paper-submission/references/quick-check.md)和[四篇 ICLR 评审回查](examples/ICLR版本回查.md)。
+- **V0.4 验证**。旧版十题逐题判断 4/10，本版 [8/10](tests/results/single-v04.json)，整组仍为 [7/10](tests/results/route-v04.json)。开发题使用 Qwen2.5 1.5B，只测入口提示。完整技能含[本地核对工具](skills/paper-submission/references/quick-check.md)和[四篇 ICLR 评审回查](examples/ICLR版本回查.md)。
 
 ## 安装
 
 ### Codex 项目内安装
 
 1. 下载或克隆本仓库。使用 GitHub 仓库页面的 **Code → Download ZIP** 也可以。
-2. 把 `skills/paper-submission/` 整个目录复制到目标项目的 `.agents/skills/`。完成后应能找到 `.agents/skills/paper-submission/SKILL.md`。如果拿到的是单独的 `paper-submission-v0.4-rc1.zip` 安装包，解压后直接复制其中的 `paper-submission/`。
+2. 把 `skills/paper-submission/` 整个目录复制到目标项目的 `.agents/skills/`。完成后应能找到 `.agents/skills/paper-submission/SKILL.md`。如果拿到的是单独的 `paper-submission-v0.4.zip` 安装包，解压后直接复制其中的 `paper-submission/`。
 3. 在目标项目打开 Codex，使用 `$paper-submission`。若列表未刷新，重新打开 Codex。
 
 项目内的安装只在该工作目录的 Skill 发现范围内生效。手动更新时，用新版本的完整技能目录替换旧版本。如有自定义规则，替换前先备份或合并。
