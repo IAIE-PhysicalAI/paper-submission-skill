@@ -3,9 +3,14 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
+import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
+if not __debug__:
+    raise SystemExit("Please run without Python optimization flags")
 parser = argparse.ArgumentParser()
 parser.add_argument('--package', type=Path)
 args = parser.parse_args()
@@ -13,7 +18,7 @@ skill = Path('skills/paper-submission')
 source = (skill/'SKILL.md').read_text(encoding='utf8')
 version = re.search(r'version: "([^"]+)"', source)[1]
 assert 'V'+version in Path('README.md').read_text(encoding='utf8').splitlines()[2]
-assert 'V'+version in Path('CHANGELOG.md').read_text(encoding='utf8')
+assert ('## V'+version) in Path('CHANGELOG.md').read_text(encoding='utf8').splitlines()
 for file in [Path('README.md'), Path('CHANGELOG.md'), *Path('best-practices').rglob('*.md'), *Path('examples').rglob('*.md'),
              *Path('tests').rglob('*.md'), *skill.rglob('*.md')]:
     content = file.read_text(encoding='utf8')
@@ -55,14 +60,27 @@ for version, batch_score in [('before', 6), ('after', 7)]:
         assert row['correct'] == (answer == row['expected'])
     assert sum(row['correct'] for row in singles) == 4
 print('Entry selection scores verified.')
+subprocess.run([sys.executable, "-B", "tests/behavior.py"], check=True)
 if args.package:
     files = [skill/'SKILL.md', skill/'agents/openai.yaml', *sorted((skill/'references').rglob('*.md'))]
-    files.extend([skill/'scripts/figures.py', skill/'assets/act.csv'])
+    files.extend([skill/'scripts'/name for name in ('figures.py','route.py','check_edit.py')])
+    files.append(skill/'assets/act.csv')
+    for source_file in files:
+        assert not source_file.is_symlink() and source_file.resolve().is_relative_to(skill.resolve())
+    expected = {path.relative_to('skills').as_posix() for path in files}
+    for doc in (path for path in files if path.suffix == '.md'):
+        for target in re.findall(r'\]\(([^:)#]+)(?:#[^)]*)?\)', doc.read_text(encoding='utf8')):
+            dest = (doc.parent / target).resolve().relative_to(Path('skills').resolve())
+            assert dest.as_posix() in expected, (doc, target)
     with zipfile.ZipFile(args.package, 'x') as out:
         for path in files:
             info = zipfile.ZipInfo(path.relative_to('skills').as_posix())
             info.external_attr = 0o100644 << 16
             out.writestr(info, path.read_bytes().replace(b'\r\n', b'\n'))
     with zipfile.ZipFile(args.package) as archive:
-        assert archive.testzip() is None and len(archive.namelist()) == len(files)
+        assert archive.testzip() is None and set(archive.namelist()) == expected
+        with tempfile.TemporaryDirectory() as folder:
+            archive.extractall(folder)
+            installed = Path(folder) / skill.name
+            subprocess.run([sys.executable, "-B", "tests/behavior.py", str(installed)], check=True)
     print('SHA256', hashlib.sha256(args.package.read_bytes()).hexdigest())
