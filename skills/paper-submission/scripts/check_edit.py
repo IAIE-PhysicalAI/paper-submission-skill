@@ -6,22 +6,26 @@ import unicodedata
 from collections import Counter
 from fractions import Fraction
 
+if __package__:
+    from .claim_checks import bindings, inspect_pairs, percent_checks, values
+else:
+    from claim_checks import bindings, inspect_pairs, percent_checks, values
+
 AUTHOR = r"我们|咱们|\b(?:we|our|ours)\b"
 LIMIT = (r"未(?:做|进行|实施|施加|测量|测|改变|观察|能|验证)|没有|并非|仅限|不支持|"
          r"\b(?:without|no|not|never|only|didn't|cannot)\b")
 SCOPE = r"所有|全部|每(?:一)?(?:个|组|类|种|项)|均(?:可|有|能|与|为|比较)|普遍|任何|全国|各个|一切|无论|\b(?:all|every|always|universal\w*)\b"
 CAUSAL = (r"驱动|导致|造成|决定了|促成|引发|使得|使.{1,20}(?:提高|提升|降低|减少|增加)|独自贡献|证明.{0,18}(?:提高|提升|降低|减少|增加)|归因于|证明.{0,9}因果|"
           r"\b(?:causes?|caused|causing|drives?|driven|drove|driving|determines?|leads? to|led to|results? in|responsible for)\b")
-ASSOCIATION = (r"自愿|横断面|同步|共变|正相关|负相关|相关性|一起变化|相关(?!工作|方法|研究)|伴随|观察性|相关联|"
+ASSOCIATION = (r"自愿|横断面|同步|共变|正相关|负相关|相关性|一起变化|随.{0,8}变化|相关(?!工作|方法|研究)|伴随|观察性|相关联|"
                r"\b(?:correlat\w*|associat\w*|observational|co.var\w*)\b")
 NO_INTERVENTION = (r"(?:没有|未|无|没做|不曾).{0,12}(?:干预|操纵|主动改变)|"
                    r"\b(?:without|no|not|never).{0,28}\b(?:interven\w*|manipulat\w*)")
 DENIAL = (r"(?:不能|无法|尚不足|并非|未能|未证明|不能说明|不一定|不代表|不足以|不支持|是否|"
           r"\b(?:not|no|cannot|without|whether|insufficient)\b)[^，,；;。.!?]{0,30}$")
 RESTRICT = r"实验室|室内|仿真|模拟器|一条|某市|只测|仅|只(?:与|有|比较|对|用|包含|在|测试|提供|针对)|部分|其余|另外|\b(?:only|subset|remaining|except)\b"
-ATTRIBUTION = (r"\b[A-Z][a-zA-Z-]+(?: et al\.?|\s*等)|[一-龥]{1,4}等(?:人)?(?=在|报告|提出|发现|指出)|"
+ATTRIBUTION = (r"\b[A-Z][a-zA-Z-]+(?: et al\.?|\s*等)|[一-龥]{1,4}等(?:人)?(?=在|报告|提出|发现|指出|训练|验证|测试|测量)|"
                r"\\cite[a-zA-Z]*\{[^}]+\}|\[\d+(?:[-, ]+\d+)*\]")
-VALUE = re.compile(r"(?<![A-Za-z\d])[-−+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?(?:\s*/\s*\d+)?(?:\s*(?:%|百分点|milliseconds?|seconds?|minutes?|ms|mm|cm|kg|kHz|Hz|GB|MB|m|s)(?![A-Za-z]))?")
 STAGE = r"计划|预期|将(?:在|要|对|测|评)|拟(?:在|对|用)|尚待|\b(?:plan|intend|will|propose|expect)\b"
 SENTENCE = re.compile(r".+?(?:[。！？!?；;]|\.(?=\s|$)|$)", re.S)
 
@@ -32,10 +36,6 @@ def has(pattern, text):
 
 def positive(pattern, text):
     return any(not has(DENIAL, text[:m.start()]) for m in re.finditer(pattern, text, re.I))
-
-
-def values(text):
-    return Counter(re.sub(r"\s+", "", x).replace("−", "-") for x in VALUE.findall(text))
 
 
 def rates(rows):
@@ -53,8 +53,8 @@ def rates(rows):
 
 
 def review(data):
-    if not isinstance(data, dict) or set(data) - {"original", "candidate", "counts", "protected"}:
-        raise ValueError("Use original, candidate and optionally protected or counts")
+    if not isinstance(data, dict) or set(data) - {"original", "candidate", "counts", "protected", "bindings"}:
+        raise ValueError("Use original, candidate and optionally protected, counts or bindings")
     for key in ("original", "candidate"):
         if not isinstance(data.get(key), str) or not data[key].strip():
             raise ValueError(f"{key} must be nonempty text")
@@ -67,8 +67,8 @@ def review(data):
     def warn(code, **detail):
         issues.append({"check": code, **detail})
 
+    keep = [unicodedata.normalize("NFKC", x) for x in keep]
     for x in keep:
-        x = unicodedata.normalize("NFKC", x)
         if x not in src:
             raise ValueError("A protected phrase is absent from original")
         if dst.count(x) != src.count(x):
@@ -91,13 +91,9 @@ def review(data):
             warn("causal", sentence=i)
         if positive(SCOPE, sentence) and (has(RESTRICT, src) or not positive(SCOPE, src)):
             warn("scope", sentence=i)
-    # Only a simple two-endpoint comparison. Do not infer a baseline from many rows.
-    percents = re.findall(r"(?<![-−+\d.])(\d+(?:\.\d+)?)\s*%", src)
-    diff = re.findall(r"(\d+(?:\.\d+)?)\s*个?百分点", dst)
-    if len(percents) == 2 and len(diff) == 1:
-        gap = abs(Fraction(percents[1]) - Fraction(percents[0]))
-        if Fraction(diff[0]) != gap:
-            warn("percentage_points", absolute_gap=str(gap))
+    inspect_pairs(src, dst, warn)
+    percent_checks(src, dst, warn)
+    bindings(data.get("bindings", []), dst, warn)
     result = {"status": "review" if issues else "no_flag", "issues": issues}
     # Never silently replace the candidate. Offer a contiguous source excerpt
     # only when a final, unsupported inference can be reviewed separately.
@@ -107,11 +103,10 @@ def review(data):
         observations = data["original"][:sentences[-1].start()].strip()
         causal = (positive(CAUSAL, last) and has(NO_INTERVENTION, observations))
         scope = (positive(SCOPE, last) and has(RESTRICT, observations))
-        if (causal or scope) and not has(ATTRIBUTION, last) and all(
-                observations.count(x) == data["original"].count(x) for x in keep):
+        if (causal or scope) and not re.search(ATTRIBUTION, last) and all(
+                unicodedata.normalize("NFKC", observations).count(x) == src.count(x) for x in keep):
             result["review_excerpt"] = observations
             result["verify_omission"] = last
-            result["status"] = "review"
     if "counts" in data:
         result["rates"] = rates(data["counts"])
     return result

@@ -63,7 +63,7 @@ print('Entry selection scores verified.')
 subprocess.run([sys.executable, "-B", "tests/behavior.py"], check=True)
 if args.package:
     files = [skill/'SKILL.md', skill/'agents/openai.yaml', *sorted((skill/'references').rglob('*.md'))]
-    files.extend([skill/'scripts'/name for name in ('figures.py','route.py','check_edit.py')])
+    files.extend([skill/'scripts'/name for name in ('figures.py','route.py','check_edit.py','claim_checks.py')])
     files.append(skill/'assets/act.csv')
     for source_file in files:
         assert not source_file.is_symlink() and source_file.resolve().is_relative_to(skill.resolve())

@@ -2,7 +2,7 @@
 name: paper-submission
 description: 起草、润色或审查学术论文与提案，核对实验证据，设计科研图，处理投稿、OpenReview 对照和返修。保留作者文风。
 metadata:
-  version: "0.4"
+  version: "0.5"
 ---
 
 # 论文写作与投稿
