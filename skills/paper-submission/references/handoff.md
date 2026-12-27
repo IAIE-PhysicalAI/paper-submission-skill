@@ -50,8 +50,10 @@ python scripts/recheck.py assets/recheck/plan.json
 | --- | --- |
 | inputs、changed_ids | 记录文件摘要及本轮受影响编号。首次全部列出。主张编号、批次、计数、来源路径或目标内容与位置变化时重新检查。授权清单变更还要独立核查范围 |
 | matched、mismatch | 所列行的数值吻合或不符。查看相应行号、依据行及 allowed，再决定是否能改 |
-| ambiguous、anchor_unresolved、evidence_unresolved | 数字、定位或来源不唯一，回原稿人工核对 |
+| ambiguous、anchor_unresolved、evidence_unresolved | 数字含义、定位或来源不清，回原稿人工核对 |
 | outside_scope、layout_changed、scope_unresolved | 行超出许可、增删行或授权定位不清。核对真实差异和作者新增内容 |
 | batch_changed、untracked、target_removed | 试验批次更换、编号消失或旧检查位置被移除。先核实归属或迁移去向 |
+
+同样是 16/20，表格能直接核实“成功率为 80%”。“提高到 80%”只核对终值，是否提高另查基线。“提高了 80%”需要原值，“失败率为 80%”需要核对统计对象，“至少 80%”表达的是下限。遇到这些常见增幅、失败和界限措辞时，脚本会提示 ambiguous。行首定位词中的措辞也参与判断。含糊时不要自动换算或直接改稿。
 
 工具逐行比对，忽略换行编码与文末单个换行。只验证所列文件、行与数值。状态 no_flag 仍需人工核实映射、漏列位置和语义。脚本报错或输入在核对时变化，结束本次判断，从最新文件重新开始。

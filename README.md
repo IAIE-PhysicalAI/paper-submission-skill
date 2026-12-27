@@ -1,6 +1,6 @@
 # 学术论文写作与投稿 · Paper Submission
 
-**V0.5.1** · [下载独立安装包](releases/paper-submission-v0.5.1.zip) · [测试记录](tests/README.md) · [历史版本](https://github.com/IAIE-PhysicalAI/paper-submission-skill/releases)
+**V0.5.2** · [下载独立安装包](releases/paper-submission-v0.5.2.zip) · [测试记录](tests/README.md) · [历史版本](https://github.com/IAIE-PhysicalAI/paper-submission-skill/releases)
 
 把一条论文结论追溯到具体表格、实验条件和原始数据。适合准备初稿、核对投稿 PDF、整理审稿意见和写英文回复的研究者。
 
@@ -95,6 +95,7 @@ ACT 论文报告了六项实机任务。表 I 列出两项，表 II 有四个任
 
 ## 哪些效果已经测过
 
+- **V0.5.2 数值复核**。16/20 可以核实“成功率为 80%”。如果写成“提高了 80%”或“失败率为 80%”，工具会提示回查原表。[使用示例](skills/paper-submission/references/handoff.md)
 - **V0.5.1 复验**。源码与独立安装包均通过 40 项行为测试。原有 136 条回归样例中，人称省略已单列为文风提示。跨轮演练区分了同批数据更正、不同批次的相同数字和越权修改。[复现说明](tests/README.md)
 
 - **V0.5 回归测试**。在参与调试的合成样例中，本地脚本判对 72/72 条任务类型，提示了 32/32 条有风险的改写。32 条保留原意的改写里有 1 条因删去“我们”触发提醒。[首次对照、复测和局限](tests/README.md)
@@ -107,7 +108,7 @@ ACT 论文报告了六项实机任务。表 I 列出两项，表 II 有四个任
 ### Codex 项目内安装
 
 1. 下载或克隆本仓库。使用 GitHub 仓库页面的 **Code → Download ZIP** 也可以。
-2. 把 `skills/paper-submission/` 整个目录复制到目标项目的 `.agents/skills/`。完成后应能找到 `.agents/skills/paper-submission/SKILL.md`。如果拿到的是单独的 `paper-submission-v0.5.1.zip` 安装包，解压后直接复制其中的 `paper-submission/`。
+2. 把 `skills/paper-submission/` 整个目录复制到目标项目的 `.agents/skills/`。完成后应能找到 `.agents/skills/paper-submission/SKILL.md`。如果拿到的是单独的 `paper-submission-v0.5.2.zip` 安装包，解压后直接复制其中的 `paper-submission/`。
 3. 在目标项目打开 Codex，使用 `$paper-submission`。若列表未刷新，重新打开 Codex。
 
 项目内的安装只在该工作目录的 Skill 发现范围内生效。手动更新时，用新版本的完整技能目录替换旧版本。如有自定义规则，替换前先备份或合并。

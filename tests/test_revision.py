@@ -163,6 +163,42 @@ class Workflow(unittest.TestCase):
         with patch.object(Path,"read_bytes",changing), self.assertRaisesRegex(ValueError,"Changed during check"):
             recheck(self.config)
 
+    def test_rate_not_relative_change(self):
+        for value in ("成功率提高了80%。", "成功率下降 80%", "相对增幅为80%。", "提升约80%",
+                      "The success rate increased by 80%.", "An 80% relative improvement.",
+                      "Success rate: 80% higher than baseline.", "a relative gain of 80%"):
+            with self.subTest(value=value):
+                self.assertEqual(inspect_value(value, 16, 20), "ambiguous")
+
+    def test_wrong_metric_or_bound(self):
+        for value in ("失败率为80%。", "失敗率為 80%", "失败 16/20 次。", "失败了 4/20 次",
+                      "The failure rate was 80%.", "16/20 trials failed.", "80% error rate.",
+                      "成功率小于80%。", "成功率达80%以上。", "成功率不高于80%。",
+                      "Up to 80% succeeded.", "80% or less.", "80% or higher."):
+            with self.subTest(value=value):
+                self.assertEqual(inspect_value(value, 16, 20), "ambiguous")
+
+    def test_preserve_absolute_rate(self):
+        for value in ("成功率提高到了 80%。", "成功率提升至80%。", "共成功16/20次（80%）。",
+                      "The success rate rose to 80%.", "The rate improved to 80%.",
+                      "80% of trials succeeded.", "The improved method achieved 80%."):
+            with self.subTest(value=value):
+                self.assertEqual(inspect_value(value, 16, 20), "matched")
+        self.assertEqual(inspect_value("成功率提高到 75%。", 16, 20), "mismatch")
+
+    def test_metric_in_locator(self):
+        for prefix in ("失败率为", "成功率提高了", "Failure rate:", "成功率为"):
+            with self.subTest(prefix=prefix):
+                put(self.old, prefix+" 80%。")
+                put(self.new, prefix+" 80%。")
+                self.plan["files"][0]["allow"] = []
+                self.plan["claims"] = [dict(id="R1", batch="indoor-A", targets=[["saved.md", prefix]])]
+                put(self.config, self.plan)
+                result = json.loads(self.cli().stdout)
+                self.assertEqual(result["status"], "no_flag" if prefix == "成功率为" else "review")
+                if result["issues"]:
+                    self.assertEqual(result["issues"][0]["check"], "ambiguous")
+
     def test_half_up_and_counts(self):
         for value, a,b in [("16/20.",16,20), ("８０％",16,20), ("16 / 20（80%）",16,20),
                            ("12.5%",1,8), ("13%",1,8), ("33.3%",1,3), ("０%",0,3),

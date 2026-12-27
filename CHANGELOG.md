@@ -1,5 +1,10 @@
 # 版本记录
 
+## V0.5.2
+
+- [独立安装包](releases/paper-submission-v0.5.2.zip) · [验证记录](tests/README.md)。SHA256 为 aa542b322a0106ebe47ec0bdc35703632a1754de9aa42d25c5fa15dd3f1b4abb。
+- 修正[文件复验](skills/paper-submission/references/handoff.md)中数值相同就误判通过的问题。检查行首定位词和正文中的常见中英文增幅、失败率及上下限表述，无法直接核实时提示人工复查。输入和报告格式保持不变。
+
 ## V0.5.1
 
 - [安装包](releases/paper-submission-v0.5.1.zip) SHA256 为 `b51a440b0859a20d6d6a6a1004c10c7428fb02970a5c3d4451f118df6560417c`。[验证与已知局限](tests/README.md)

@@ -60,13 +60,40 @@ QUALIFIER = re.compile(r"不超过|至少|至多|低于|高于|超过|不低于|
                        r"\b(?:more than|less than|at least|at most|over|under|between|not|never|below|above)\b", re.I)
 
 
-def inspect_value(line, success, total):
+# The CSV gives successes and trials only. A numerically equal change, bound
+# or failure rate cannot be verified from that pair. Keep endpoints ("to") valid.
+OTHER_METRIC = re.compile(
+    r"失败|失敗|错误率|误差率|出错率|失误率|未成功|不成功|"
+    r"\b(?:fail(?:s|ed|ing|ures?)?|unsuccessful|errors?[- ]rates?)\b", re.I)
+BOUND = re.compile(
+    r"小于|大于|不少于|不多于|不高于|不足|至低|以上|以下|起码|"
+    r"\b(?:up to|greater than|fewer than|or (?:more|less|higher|lower|above|below))\b", re.I)
+CHANGE_BEFORE = re.compile(
+    r"(?:提高|提升|增加|下降|上升|降低|减少|增长|增幅|降幅|涨幅|变动|变化|增益|改善)"
+    r"(?:了|为|约|达|近|幅度|相对|大约|多达|:|\s)*$|"
+    r"\b(?:increas(?:e[ds]?|ing)|decreas(?:e[ds]?|ing)|improv(?:e[ds]?|ement)|"
+    r"rose|fell|grew|risen|drop(?:ped)?|gain(?:ed)?|reduction|reduced|change[ds]?|higher|lower)"
+    r"(?:\s+(?:by|of|about|approximately|nearly))?\s*[:=]?\s*$", re.I)
+CHANGE_AFTER = re.compile(
+    r"\s*[- ]?(?:的?(?:相对)?(?:增幅|降幅|增长|提升|提高|下降|增益)|"
+    r"(?:relative\s+)?(?:increase|decrease|improvement|gain|drop|reduction|higher|lower|more|less)\b)", re.I)
+
+
+def inspect_value(line, success, total, *, anchor=""):
     value = unicodedata.normalize("NFKC", line).replace("\\%", "%").replace("−", "-")
+    # Locators often include the metric ("Failure rate:") or the verb
+    # ("increased by"). Use that language but leave section numbers out.
+    context = unicodedata.normalize("NFKC", anchor) + value
     matches = list(NUMBER.finditer(value))
     residual = NUMBER.sub(" ", value)
     if (not matches or len(matches) > 2 or len({bool(m[2]) for m in matches}) != len(matches)
-            or QUALIFIER.search(value) or re.search(r"[%/]|[0-9]|百分点|\bpercentage points?\b", residual, re.I)
+            or QUALIFIER.search(context) or OTHER_METRIC.search(context) or BOUND.search(context)
+            or re.search(r"[%/]|[0-9]|百分点|\bpercentage points?\b", residual, re.I)
             or any(re.search(r"[+\-–—]\s*$", value[:m.start()]) for m in matches)):
+        return "ambiguous"
+    prefix_size = len(context) - len(value)
+    if any(CHANGE_BEFORE.search(context[:prefix_size + m.start()])
+           or CHANGE_AFTER.match(value[m.end():]) for m in matches):
         return "ambiguous"
     for m in matches:
         if m[2]:
@@ -181,7 +208,7 @@ def recheck(manifest, previous=None):
                 require(not any(file == name and lines[i - 1].startswith(prefix) and prefix != anchor
                                 for file, prefix in writable), "Use the same prefix for target and allow")
                 covered.add((name, i))
-                status = inspect_value(body, a, b) if row else "evidence_unresolved"
+                status = inspect_value(body, a, b, anchor=anchor) if row else "evidence_unresolved"
             target["status"] = status
             if status != "matched":
                 issues.append(dict(id=key, file=name, anchor=anchor, check=status))
