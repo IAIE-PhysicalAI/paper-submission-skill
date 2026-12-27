@@ -38,6 +38,26 @@ def positive(pattern, text):
     return any(not has(DENIAL, text[:m.start()]) for m in re.finditer(pattern, text, re.I))
 
 
+def voice_change(src, dst):
+    """Keep attribution risks separate from a change to an impersonal voice."""
+    if not has(AUTHOR, src):
+        return "review"  # a newly claimed action needs evidence
+    # Do not downgrade a change to a different explicit actor or citation.
+    other = (r"他们|她们|他人|别人|前人|前作|研究者|团队|作者|对方|等人|他组|另一个|"
+             r"\b(?:they|their|theirs|others|another|authors?|team|researchers?)\b")
+    if has(other, dst) or re.search(ATTRIBUTION, dst + "\n" + src):
+        return "review"
+    # A passive clause with an explicit agent, or a named actor, is not just punctuation.
+    if re.search(r"\bby\s+[A-Z]|\b[A-Z][a-zA-Z-]+\s+(?!(?:is|was|were|are|been|has)\b)\w+(?:ed|s)\b|"
+                 r"(?:由|据)[\u4e00-\u9fffA-Za-z]{1,6}(?:等|执行|进行|完成|测量|报告)|(?:^|[，。；])\s*(?:由|据|[\u4e00-\u9fff]{2,4}(?:报告|发现|测量|指出|认为|采集|提出))", dst):
+        return "review"
+    passive = r"\b(?:was|were|is|are|been)\s+(?:\w+ly\s+)?(?:\w+ed|shown|found|seen|taken|done|made|held|run)\b"
+    # Only demote clear impersonal reports and subjectless actions.
+    impersonal = (r"^(?:在|经|将|对|观察到|发现|测得|测量|采用|使用|进行了|收集|记录|测试|报告|分析|统计|得到|结果显示)|"
+                  r"^(?:这|上述|所测)?[一二三四五六七八九十\d]+(?:个|种|项|次|组|类|条|处|例|台)")
+    return "style" if has(passive, dst) or re.search(impersonal, dst.strip()) else "review"
+
+
 def rates(rows):
     """Compute both estimands. The experiment protocol determines which to report."""
     if not isinstance(rows, list) or not rows:
@@ -73,8 +93,12 @@ def review(data):
             raise ValueError("A protected phrase is absent from original")
         if dst.count(x) != src.count(x):
             warn("protected", phrase=x)
+    style_notes = []
     if has(AUTHOR, src) != has(AUTHOR, dst):
-        warn("author")
+        if voice_change(src, dst) == "style":
+            style_notes.append({"check": "author"})
+        else:
+            warn("author")
     if Counter(re.findall(ATTRIBUTION, src)) != Counter(re.findall(ATTRIBUTION, dst)):
         warn("attribution")
     for name, pattern in [("limitation", LIMIT), ("planned", STAGE), ("intervention", NO_INTERVENTION)]:
@@ -91,8 +115,10 @@ def review(data):
     numeric_checks(src, dst, warn)
     bindings(data.get("bindings", []), dst, warn)
     result = {"status": "review" if issues else "no_flag", "issues": issues}
-    if issues and all(i["check"] == "author" for i in issues):
-        result["note"] = "Check first-person preference and attribution. A voice change alone is not a factual error."
+    if style_notes:
+        result["style_notes"] = style_notes
+    elif issues and all(i["check"] == "author" for i in issues):
+        result["note"] = "Verify who performed the action and whether the first-person claim is supported."
     # Never silently replace the candidate. Offer a contiguous source excerpt
     # only when a final, unsupported inference can be reviewed separately.
     sentences = list(SENTENCE.finditer(data["original"]))

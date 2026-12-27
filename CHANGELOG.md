@@ -1,5 +1,13 @@
 # 版本记录
 
+## V0.5.1
+
+- [安装包](releases/paper-submission-v0.5.1.zip) SHA256 为 `b51a440b0859a20d6d6a6a1004c10c7428fb02970a5c3d4451f118df6560417c`。[验证与已知局限](tests/README.md)
+
+- 从最新工作稿接续，按编号复核跨章节的实验结果。新增[文件复验与演练](skills/paper-submission/references/handoff.md)，对声明的 UTF-8 文件逐行检查可改范围、计数、不同试验批次和上轮未决位置。
+- [改句检查](skills/paper-submission/references/quick-check.md)区分文风提示与执行者变化，检查否定对象和数据划分。人称提醒可能出现在 style_notes，读取工具输出时与 issues 分开处理。明确保留的短语仍使用 protected。
+- 增加面向不同读者的中文实验段、作者明确采纳的表达偏好和修改后回读方法。保留历史标签与安装包。
+
 ## V0.5
 
 - [独立安装包](releases/paper-submission-v0.5.zip) SHA256 为 `2e60066b9c84b4162773ff4ec4e9c64813d777c15303cb995ad9fc7d1336ba72`。

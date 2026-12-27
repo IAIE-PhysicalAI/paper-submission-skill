@@ -13,6 +13,7 @@ def read(path):
 def main():
     root = Path(__file__).resolve().parent
     skill = Path(sys.argv[1]) if len(sys.argv) > 1 else root.parent / "skills/paper-submission"
+    historical = 'version: "0.5"' in (skill / "SKILL.md").read_text(encoding="utf8")
     for batch, n, m in (("a", 32, 24), ("b", 24, 24), ("c", 16, 16)):
         cases = read(root / "fixtures/v05" / (batch + ".json"))
         result = read(root / "results/v05" / (batch + ".json"))
@@ -31,11 +32,16 @@ def main():
                     assert isinstance(actual, bool) and bool(detail) == actual
                 else:
                     assert actual in ("specialist", "writing", "undetermined")
-                if version == "v0.5":
+                if version == "v0.5" and (historical or row["task"] == "route"):
                     assert row["actual"] == actual and row["detail"] == detail, item
+                elif version == "v0.5":
+                    assert row["actual"] == row["expected"], (row, item)
+                    if actual and row["expected"]:
+                        assert set(detail) <= set(row["detail"]), (row, item)
                 recorded.append(dict(row, actual=actual, detail=detail))
             assert summarize(recorded) == result["scores"][version], (batch, version)
-        print(batch, result["scores"]["v0.5"])
+        scores = summarize(live)
+        print(batch, scores)
     grouped = read(root / "results/route-v05.json")
     singles = read(root / "results/single-v05.json")
     bits = "".join(grouped["raw"].removesuffix("[end of text]").split())

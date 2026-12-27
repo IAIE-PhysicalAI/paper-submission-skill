@@ -63,12 +63,14 @@ for version, batch_score in [('before', 6), ('after', 7)]:
         assert row['correct'] == (answer == row['expected'])
     assert sum(row['correct'] for row in singles) == 4
 print('Entry selection scores verified.')
+subprocess.run([sys.executable, "-B", "tests/test_revision.py"], check=True)
 subprocess.run([sys.executable, "-B", "tests/behavior.py"], check=True)
 subprocess.run([sys.executable, "-B", "tests/replay.py"], check=True)
 if args.package:
     files = [skill/'SKILL.md', skill/'agents/openai.yaml', *sorted((skill/'references').rglob('*.md'))]
-    files.extend([skill/'scripts'/name for name in ('figures.py','route.py','check_edit.py','claim_checks.py')])
+    files.extend([skill/'scripts'/name for name in ('figures.py','route.py','check_edit.py','claim_checks.py','recheck.py')])
     files.append(skill/'assets/act.csv')
+    files.extend(skill/'assets/recheck'/name for name in ('before.md','saved.md','plan.json','table.csv'))
     for source_file in files:
         assert not source_file.is_symlink() and source_file.resolve().is_relative_to(skill.resolve())
     expected = {path.relative_to('skills').as_posix() for path in files}
@@ -86,6 +88,7 @@ if args.package:
         with tempfile.TemporaryDirectory() as folder:
             archive.extractall(folder)
             installed = Path(folder) / skill.name
+            subprocess.run([sys.executable, "-B", "tests/test_revision.py", str(installed)], check=True)
             subprocess.run([sys.executable, "-B", "tests/behavior.py", str(installed)], check=True)
             subprocess.run([sys.executable, "-B", "tests/replay.py", str(installed)], check=True)
     print('SHA256', hashlib.sha256(args.package.read_bytes()).hexdigest())

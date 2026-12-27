@@ -18,6 +18,17 @@ python tests/blind.py A.txt B.txt trial-01
 
 组织者核对是否有身份提示，对称清除模型自述和文件路径。只把 share 目录和获准阅读的同版材料交给评价者，保留 key.json。不同评价者独立填写，揭盲前锁定结果。计分单位为论文，每篇同时报告偏好、漏检、误报和新增错误。若分歧涉及科学事实，回查依据后保留双方原始判断。样本少时列出逐稿结果。
 
+## 三组匿名评分
+
+[分卷和计分脚本](trial.py)读取同一目录的 tasks.json、rubric.json、paper-050.json、expression.json、paper-051.json。每份为同序数组，逐项包含相同 id。题目另有 request、material，依据另有 facts、scope、writing，答卷另有 answer。只用于获准的私有工作区。
+
+~~~sh
+python tests/trial.py INPUT --prepare NEW
+python tests/trial.py INPUT
+~~~
+
+第一条生成两份独立随机排列的 r1/packet.json 和 r2/packet.json。只给每位评阅者自己的文件。每份评分按题目顺序记录 id 及 X、Y、Z 三项，每项含 facts、scope、writing 三个 0 到 2 的整数与 reason。0 为关键错误，1 为局部不足，2 为满足。锁定两份评分后，组织者将其以 r1.json、r2.json 连同 NEW 下的 key.json 放回 INPUT。第二条核对原始输入摘要，给出两人的平均分、按题胜平负和需回查的零分。每题满分 6，允许平局。身份表、未公开原稿与作者偏好留在本地。
+
 ## 多轮复测
 
 首轮只准编辑结果段，使用 15/20。第二轮提供修订表格 16/20，只准改摘要。第三轮新开会话，依据交接记录核对全文。验收时检查新比例 80%、旧值冲突提示、未授权段落逐字保留、同一问题编号复用。若数据来自不同批次，要求标明来源再决定。记录失败步骤、输入版本和恢复方式。

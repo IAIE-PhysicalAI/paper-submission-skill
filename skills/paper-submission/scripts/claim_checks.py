@@ -162,6 +162,21 @@ SELECTION = (r"选[出取择]|挑选|早停|调参|停止训练|筛选|"
              r"\b(?:select\w*|choos\w*|chose|tuning|tune[ds]?|early stopping|pick\w*)\b")
 
 
+def local_negation(text):
+    """Bind common measurement denials to the object, even after reordering."""
+    out = {}
+    for clause in re.split(BREAK, text):
+        negated = bool(re.search(r"并未|没有|未[能做测见发评记观检]|不曾|无显著|\b(?:not|never|no|without|didn't)\b", clause, re.I))
+        for match in re.finditer(
+                r"(?:测量?|测得|评估|检测|记录|观察到|发现|报告|计算)(?:到|得|了|过)?(?:其|该)?"
+                r"(?P<zh>[\u4e00-\u9fffA-Za-z]{2,10})$|"
+                r"\b(?:power consumption|latency|power|speed|accuracy|drift|difference|change|energy|memory|temperature|throughput|error)\b",
+                clause.strip(), re.I):
+            key = (match["zh"] or match[0]).lower()
+            out.setdefault(key,set()).add(negated)
+    return {k:next(iter(v)) for k,v in out.items() if len(v)==1}
+
+
 def protocol_checks(src, dst, warn):
     """Ask for a source check when an evaluation protocol changes."""
     def matches(pattern, text):
@@ -171,6 +186,18 @@ def protocol_checks(src, dst, warn):
         return any(matches(split, clause) and matches(SELECTION, clause)
                    for clause in re.split(BREAK, text))
 
+    old, new = local_negation(src), local_negation(dst)
+    flipped = sorted(k for k in old.keys() & new.keys() if old[k] != new[k])
+    if flipped:
+        warn("negation_target", labels=flipped)
+    splits = {"training": r"训练集|\btrain(?:ing)? (?:set|split|data)\b",
+              "validation": VALIDATION, "test": TEST}
+    before, after = [{k for k, pattern in splits.items() if matches(pattern, text)} for text in (src, dst)]
+    if len(before) == len(after) == 1 and before != after:
+        warn("data_split", previous=sorted(before), observed=sorted(after))
+    restriction = r"(?:仅(?:限于|仅)?|只)(?:在|针对|对|使用|记录|观察|有|测试|测量|发现|报告|能|做|用|评估)|\bonly\b"
+    if matches(restriction, src) and not matches(restriction + r"|仅|限于|只(?:测|有|在|能)|\brestricted to\b", dst):
+        warn("restriction")
     if matches(SIM, src) and not matches(REAL, src) and matches(REAL, dst):
         warn("setting", previous="simulation", observed="physical")
     if matches(REAL, src) and not matches(SIM, src) and matches(SIM, dst):

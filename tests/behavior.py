@@ -61,9 +61,13 @@ class Edits(unittest.TestCase):
         raw = json.loads((base / "inputs.json").read_text(encoding="utf8"))["cases"]
         for key, tag in {"act":"scope", "probe":"causal", "control":"author"}.items():
             candidate = (base / f"{key}-paper.txt").read_text(encoding="utf8").removesuffix("[end of text]")
-            result = review(dict(original=raw[key], candidate=candidate))
-            self.assertIn(tag, {item["check"] for item in result["issues"]})
-            if key != "control":
+            # The original task explicitly protected the author's voice.
+            result = review(dict(original=raw[key], candidate=candidate, protected=["我们"] if key=="control" else []))
+            if key == "control":
+                self.assertIn("protected", {item["check"] for item in result["issues"]})
+                self.assertIn(tag, {item["check"] for item in result["style_notes"]})
+            else:
+                self.assertIn(tag, {item["check"] for item in result["issues"]})
                 self.assertEqual(result["review_excerpt"] + result["verify_omission"], raw[key])
                 self.assertNotIn(tag, checks(raw[key], result["review_excerpt"]))
 
@@ -111,7 +115,9 @@ class Edits(unittest.TestCase):
     def test_cli(self):
         raw = json.dumps(dict(original="我们观察到变化。", candidate="观察到变化。"), ensure_ascii=False)
         result = cli("check_edit.py", raw)
-        self.assertEqual(json.loads(result.stdout)["issues"], [{"check":"author"}])
+        payload = json.loads(result.stdout)
+        self.assertEqual((payload["status"], payload["issues"]), ("no_flag", []))
+        self.assertEqual(payload["style_notes"], [{"check":"author"}])
         for invalid in ("", "[]", "{}", '{"original":"x","candidate":""}'):
             self.assertNotEqual(cli("check_edit.py", invalid).returncode, 0)
 

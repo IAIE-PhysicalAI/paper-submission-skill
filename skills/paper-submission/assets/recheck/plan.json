@@ -1,0 +1,10 @@
+{
+  "source": "table.csv",
+  "files": [
+    {"before": "before.md", "saved": "saved.md", "allow": ["摘要｜"]}
+  ],
+  "claims": [
+    {"id": "R1", "batch": "indoor-A", "targets": [["saved.md", "摘要｜"], ["saved.md", "结果｜"]]},
+    {"id": "R2", "batch": "outdoor-B", "targets": [["saved.md", "图注｜"]]}
+  ]
+}

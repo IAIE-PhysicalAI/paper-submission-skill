@@ -1,4 +1,4 @@
 interface:
   display_name: "学术论文写作与投稿"
-  short_description: "从研究问题与证据链出发，起草、审查学术论文并制定投稿检查表"
-  default_prompt: "用 $paper-submission 从第一次读稿的审稿人视角检查我的论文主线和证据边界。"
+  short_description: "起草或审查论文，核对实验数据与论证，按作者文风改稿并复查多版差异"
+  default_prompt: "用 $paper-submission 对照最新表格检查摘要中最强的结论，给出最小改句，其他章节只列待办。"

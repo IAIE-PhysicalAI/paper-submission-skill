@@ -14,7 +14,7 @@ TOPIC = (
     r"conclusion|results?|methods?|paragraph|section|outline|dissertation|article|thesis)\b"
 )
 ACTION = (
-    r"写|撰|拟|起草|补充|扩展|评价|评估|点评|建议|审视|读一下|读一遍|把关|调整措辞|精炼|"
+    r"写|撰|拟|起草|讲给|讲清|说清|讲明白|解释给|补充|扩展|评价|评估|点评|建议|审视|读一下|读一遍|把关|调整措辞|精炼|"
     r"压到|缩短|列出.{0,18}(?:提纲|大纲)|组织|规划|设计|通读|评议|评析|校对|审[查阅核稿读]|评[审阅]|润色|修改|修订|改|"
     r"整理|生成|优化|精简|压缩|扩充|翻译|译成|给出.{0,8}替换|评一下|纠正|检查|重组|梳理|理顺|重构|打磨|"
     r"\b(?:draft|sketch|turn|write|revise|edit|rewrite|review|polish|improve|translate|"
@@ -45,8 +45,14 @@ SPECIAL = {
         r"数据|差值|准确率|正确率|是否属实)|验算|[复核]算|fact.check|check whether|"
         r"(?:verify|validate|check).{0,25}(?:claim|statistic|percentage|numbers?|figures? in|calculation|assertion|arithmetic)"
     ),
-    "style.md": r"文风|样稿|作者风格|写作风格|写作习惯|author.s (?:voice|style)",
-    "handoff.md": r"接续|交接|延续|续上|上次|上轮|handoff|previous session",
+    "style.md": r"文风|样稿|作者风格|写作风格|写作习惯|(?:保留|沿用|按照|模仿|保持)(?:我|我的|作者|原文|原稿|原有|之前|一贯|惯用|自己|的){0,4}(?:语气|口吻|人称|语态|句式)|author.s (?:voice|style)",
+    "handoff.md": (
+        r"接续|交接|延续|续上|上次|上轮|上一轮|新旧稿|前后两版|旧稿|已保存.{0,3}稿|二稿|(?:核对|检查|复查|重读|比对).{0,6}修订稿|旧值|"
+        r"改后复查|复验|漏改|越权改|(?:更新|修正|新版本|新版|换了|更正).{0,5}(?:表格|表[一二三四五\d]|数据|记录)|"
+        r"(?:表格|表\s*[一二三四五\d]+|实验数据).{0,5}(?:更新|更正|修正|变了)|"
+        r"handoff|previous (?:session|version|draft)|(?:new|updated|revised) (?:data|table|draft)|"
+        r"saved (?:draft|revision|manuscript)|recheck (?:the )?(?:edits|revision)"
+    ),
     "openreview.md": r"openreview|公开评审|独立初审|peer review",
     "revision.md": r"返修|回复评审|回复审稿|答复评审|回复意见|审稿回复|提纲|大纲|段落顺序|rebuttal|response to reviewers|outline",
 }
@@ -96,6 +102,10 @@ def plan(request):
         raise ValueError("Supply a request on stdin.")
     # Quoted examples are data, not extra requests.
     text = re.sub(r'“[^”]*”|‘[^’]*’|"[^"]*"|\x60[^\x60]*\x60', " ", text)
+    # An explanation of an earlier edit is not a fresh instruction to edit.
+    if re.search(r"为什么.{0,20}(?:改成|换成|删掉|改为|这么改)|解释.{0,6}(?:修改原因|改动理由)|why did you (?:edit|change|remove|replace)", text):
+        if not re.search(r"(?:再|另|同时|然后|并|请|and |then )\s*(?:改写|修订|润色|重写|修改|核对|rewrite|revise|edit|check)", text):
+            return {"mode": "specialist", "read": ["references/handoff.md"]}
     files = set()
     writing = direct = False
     clauses = []
@@ -112,6 +122,10 @@ def plan(request):
     if not writing and any(re.search(TOPIC, c) for c in clauses):
         writing = any(re.search(FOLLOWUP, c) and not re.search(FORM + "|" + DIRECT, c)
                       and not re.search(BACKGROUND, c) and not re.search(r"排版|字号|单词|格式|单栏|双栏|行距|栏宽|分页|字体", c) for c in clauses)
+    # A request to inspect a saved diff does not itself request prose review.
+    if "handoff.md" in files and re.search(r"只(?:核对|比较|检查|复查).{0,12}(?:差异|范围|有没有漏改)|only (?:check|compare).{0,12}diff", text):
+        if not any(re.search(FOLLOWUP, c) and not re.search(r"标出|列出|指出", c) for c in clauses):
+            writing = False
     if writing:
         files.add("paper-writing.md")
     mode = "writing" if writing else "specialist" if files or direct else "undetermined"
