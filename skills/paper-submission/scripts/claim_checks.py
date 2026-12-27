@@ -154,6 +154,41 @@ def owners(text):
     return result
 
 
+SIM = r"仿真|模拟器|模拟环境|\b(?:simulat\w*|virtual environment)\b"
+REAL = r"实机|真实(?:环境|场景|机器人|设备|硬件)|\b(?:physical (?:robot|hardware|device|system)|real[- ]world|real robots?|on hardware)\b"
+VALIDATION = r"验证集|验证误差|验证准确率|\b(?:validation|dev set|development set)\b"
+TEST = r"测试集|测试误差|测试准确率|\btest (?:set|data|accuracy|score|error|loss|split)\b"
+SELECTION = (r"选[出取择]|挑选|早停|调参|停止训练|筛选|"
+             r"\b(?:select\w*|choos\w*|chose|tuning|tune[ds]?|early stopping|pick\w*)\b")
+
+
+def protocol_checks(src, dst, warn):
+    """Ask for a source check when an evaluation protocol changes."""
+    def matches(pattern, text):
+        return bool(re.search(pattern, text, re.I))
+
+    def purpose(text, split):
+        return any(matches(split, clause) and matches(SELECTION, clause)
+                   for clause in re.split(BREAK, text))
+
+    if matches(SIM, src) and not matches(REAL, src) and matches(REAL, dst):
+        warn("setting", previous="simulation", observed="physical")
+    if matches(REAL, src) and not matches(SIM, src) and matches(SIM, dst):
+        warn("setting", previous="physical", observed="simulation")
+    if purpose(src, VALIDATION) and purpose(dst, TEST) and not purpose(src, TEST):
+        warn("selection_split")
+    if matches(r"\bwe\b|我们|本研究|本文", dst):
+        # Preserve the actors behind a prior contribution even if "we" appears elsewhere.
+        lead = r"\b([A-Z][a-zA-Z-]+(?: and [A-Z][a-zA-Z-]+)?) (?:introduced|proposed|reported|developed|designed|discovered|showed)\b"
+        for name in re.findall(lead, src):
+            if name not in {"We", "They", "It", "He", "She", "This", "That"} and name not in dst:
+                warn("source", label=name)
+    positive = r"翻倍|增加|升高|\b(?:doubl\w*|tripl\w*|increas\w*|rose|grew)\b"
+    denial = r"没有增加|未(?:增加|升高)|(?:without|not|no)\s+(?:an?\s+)?(?:increas\w*|rise|rais\w*|growth)\b"
+    if matches(positive, src) and not matches(denial, src) and matches(denial, dst):
+        warn("change_denied")
+
+
 def inspect_pairs(src, dst, warn):
     if src == dst:
         return
@@ -171,6 +206,7 @@ def inspect_pairs(src, dst, warn):
         if re.search(regex, src, re.I) and not re.search(regex, dst, re.I):
             warn(tag)
     compare_direction(src, dst, warn)
+    protocol_checks(src, dst, warn)
     lower = r"至少|不低于|不少于|下限|\bat least\b|\bno (?:less|fewer) than\b|≥|>="
     upper = r"至多|最多|不超过|上限|\bat most\b|\bno more than\b|≤|<="
     def bound(text):

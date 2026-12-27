@@ -15,7 +15,7 @@ TOPIC = (
 )
 ACTION = (
     r"写|撰|拟|起草|补充|扩展|评价|评估|点评|建议|审视|读一下|读一遍|把关|调整措辞|精炼|"
-    r"压到|缩短|列出.{0,18}(?:提纲|大纲)|组织|规划|设计|通读|评议|评析|校对|审[查阅核稿]|评[审阅]|润色|修改|修订|改|"
+    r"压到|缩短|列出.{0,18}(?:提纲|大纲)|组织|规划|设计|通读|评议|评析|校对|审[查阅核稿读]|评[审阅]|润色|修改|修订|改|"
     r"整理|生成|优化|精简|压缩|扩充|翻译|译成|给出.{0,8}替换|评一下|纠正|检查|重组|梳理|理顺|重构|打磨|"
     r"\b(?:draft|sketch|turn|write|revise|edit|rewrite|review|polish|improve|translate|"
     r"critique|assess|evaluate|outline|compose|condense|expand|refine|rework|restructure|"
@@ -23,17 +23,17 @@ ACTION = (
 )
 SPECIAL = {
     "submission-checklist.md": (
-        r"时区|截止|倒排|征稿|选会|投稿要求|匿名(?!审稿意见)|双盲|字数限制|注册时间|页数|投稿清单|会务|截稿|"
+        r"时区|截止|倒排|征稿|选会|投稿要求|投稿须知|首投|备投|投稿日程|投稿计划|匿名(?!审稿意见)|双盲|字数限制|注册时间|页数|投稿清单|会务|截稿|"
         r"提交时间|校样|版权转让|投稿系统|投稿文件|deadline|time ?zone|\butc\b|word limit|page limit|"
         r"due date|anonymi|submission (?:plan|checklist|portal|rules)|upload|call for papers|camera.ready deadline"
     ),
     "manuscript-review.md": (
         r"孤[行词]|末行|单词独占|留白|空白页|分节符|排版|版式|格式|对齐方式|行距|页边距|断行|换行|分页|"
-        r"栏宽|跨.{0,2}栏|字号|\b(?:orphan|widow|layout|formatting|line break|font size|margin|spacing|two.column)s?\b"
+        r"单栏|双栏|栏宽|跨.{0,2}栏|字号|\b(?:orphan|widow|layout|formatting|line break|font size|margin|spacing|two.column)s?\b"
     ),
     "figures/README.md": (
         r"画图|绘图|制图|作图|审图|图例|矢量图|示意图|曲线图|分布图|坐标轴|方法图|动机图|架构图|流程图|配色|框图|比例尺|折线图|柱状图|散点图|"
-        r"画.{0,8}图|chart|plot\b|diagram|figure design|(?:review|check|critique|create|make|draw|design|sketch|plot).{0,24}figure(?! caption)"
+        r"画.{0,8}图|(?:draw|make|design|sketch|create|plot).{0,15}chart|flowchart|plot\b|diagram|figure design|(?:review|check|critique|create|make|draw|design|sketch|plot).{0,24}figure(?! caption)"
     ),
     "evidence-audit.md": (
         r"参考文献|文献条目|查文献|文献表|文献标注|引用|引文|出版信息|专著|找.{0,10}文献|核[查对实]统计|创新性|基线|分母|"
@@ -58,7 +58,7 @@ SPLIT = (r"[,。？！!?；;\n]|\.(?=\s|$)|(?=同时|但|另(?:请|外)|以及(?
          r"并(?=[核检修改写润审画查整])|然后|再(?=[核检修改写润审画查整])|只(?:要|需|用|改|查|修|做)|"
          r"\b(?:and then|and (?=write|review|polish|edit|check|revise|draw|plot|rewrite|draft|verify|"
          r"assess|summarize|translate|calculate)|then|but|only)\b)")
-FORM = (r"图注|图题|参考文献|文献条目|代码|字号|排版|孤词|孤行|留白|格式|末行|图例|"
+FORM = (r"图注|图题|单栏|双栏|参考文献|文献条目|代码|字号|排版|孤词|孤行|留白|格式|末行|图例|"
         r"caption|bibliograph|citation|references?\b|layout|line break|formatting")
 NARRATIVE = (r"逻辑|论证|说服力|表述|措辞|推理|审稿意见|主要问题|证据是否|观点|贡献是否|"
              r"argument|logic|coherence|overclaim|tone|clarity|causal claims?|reasoning")
@@ -67,7 +67,7 @@ COMBINED = (r"(?:摘要|引言|正文|结论|方法段|结果段|讨论|段落)\
             r"(?:abstract|introduction|conclusion|section|paragraph)\s+and\s+(?:the )?(?:figure |table )?caption|"
             r"caption\s+and\s+(?:the )?(?:abstract|introduction|conclusion|discussion)")
 BACKGROUND = r"^(?:我|我们|这篇|论文|稿件|摘要|结果段|结论|引言)?(?:已(?:经)?|刚|正在|我在)(?:写|改|完成)|\b(?:i|we) (?:have|wrote|am writing|are writing)\b"
-FOLLOWUP = r"重组|改写|润色|改得|改成|重写|替换原文|写成|改为|理顺|译成|给.{0,5}改句|rephrase it|rewrite it|revise it"
+FOLLOWUP = r"review (?:its|the) (?:organization|logic|structure|argument)|reorganize|重组|改写|润色|改得|改成|重写|替换原文|写成|改为|理顺|译成|给.{0,5}改句|rephrase it|rewrite it|revise it"
 
 
 def prose_target(part, direct, hits):
@@ -111,7 +111,7 @@ def plan(request):
         writing |= prose_target(part, task, hits)
     if not writing and any(re.search(TOPIC, c) for c in clauses):
         writing = any(re.search(FOLLOWUP, c) and not re.search(FORM + "|" + DIRECT, c)
-                      and not re.search(BACKGROUND, c) and not re.search(r"排版|字号|单词|格式", c) for c in clauses)
+                      and not re.search(BACKGROUND, c) and not re.search(r"排版|字号|单词|格式|单栏|双栏|行距|栏宽|分页|字体", c) for c in clauses)
     if writing:
         files.add("paper-writing.md")
     mode = "writing" if writing else "specialist" if files or direct else "undetermined"

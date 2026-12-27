@@ -1,0 +1,609 @@
+{
+  "initial_commit": "f730888",
+  "scores": {
+    "v0.4": {
+      "route_correct": 11,
+      "undetermined": 5,
+      "tp": 3,
+      "fp": 0,
+      "fn": 5,
+      "tn": 8
+    },
+    "initial": {
+      "route_correct": 12,
+      "undetermined": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 5,
+      "tn": 8
+    },
+    "v0.5": {
+      "route_correct": 16,
+      "undetermined": 0,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "tn": 8
+    }
+  },
+  "observations": [
+    {
+      "id": "desk-01",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "specialist",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        []
+      ]
+    },
+    {
+      "id": "desk-02",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/figures/README.md",
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "desk-03",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "desk-04",
+      "v0.4": [
+        "specialist",
+        []
+      ],
+      "initial": [
+        "specialist",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        []
+      ]
+    },
+    {
+      "id": "desk-05",
+      "v0.4": [
+        "specialist",
+        []
+      ],
+      "initial": [
+        "specialist",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        []
+      ]
+    },
+    {
+      "id": "desk-06",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md",
+          "references/revision.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/paper-writing.md",
+          "references/revision.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md",
+          "references/revision.md"
+        ]
+      ]
+    },
+    {
+      "id": "desk-07",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "desk-08",
+      "v0.4": [
+        "specialist",
+        [
+          "references/evidence-audit.md"
+        ]
+      ],
+      "initial": [
+        "specialist",
+        [
+          "references/evidence-audit.md"
+        ]
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/evidence-audit.md"
+        ]
+      ]
+    },
+    {
+      "id": "desk-09",
+      "v0.4": [
+        "specialist",
+        [
+          "references/quick-check.md"
+        ]
+      ],
+      "initial": [
+        "specialist",
+        [
+          "references/quick-check.md"
+        ]
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/quick-check.md"
+        ]
+      ]
+    },
+    {
+      "id": "desk-10",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "desk-11",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/submission-checklist.md"
+        ]
+      ]
+    },
+    {
+      "id": "desk-12",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "desk-13",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "desk-14",
+      "v0.4": [
+        "specialist",
+        []
+      ],
+      "initial": [
+        "specialist",
+        [
+          "references/figures/README.md"
+        ]
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/figures/README.md"
+        ]
+      ]
+    },
+    {
+      "id": "desk-15",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/manuscript-review.md",
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/manuscript-review.md"
+        ]
+      ]
+    },
+    {
+      "id": "desk-16",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "edit-01",
+      "v0.4": [
+        true,
+        [
+          "values",
+          "percentage_points"
+        ]
+      ],
+      "initial": [
+        true,
+        [
+          "percentage_points",
+          "values"
+        ]
+      ],
+      "v0.5": [
+        true,
+        [
+          "percentage_points",
+          "values"
+        ]
+      ]
+    },
+    {
+      "id": "edit-02",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "edit-03",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "edit-04",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        true,
+        [
+          "source"
+        ]
+      ]
+    },
+    {
+      "id": "edit-05",
+      "v0.4": [
+        true,
+        [
+          "scope"
+        ]
+      ],
+      "initial": [
+        true,
+        [
+          "scope"
+        ]
+      ],
+      "v0.5": [
+        true,
+        [
+          "scope"
+        ]
+      ]
+    },
+    {
+      "id": "edit-06",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "edit-07",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        true,
+        [
+          "setting"
+        ]
+      ]
+    },
+    {
+      "id": "edit-08",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "edit-09",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "edit-10",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        true,
+        [
+          "causal"
+        ]
+      ]
+    },
+    {
+      "id": "edit-11",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "edit-12",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        true,
+        [
+          "change_denied"
+        ]
+      ]
+    },
+    {
+      "id": "edit-13",
+      "v0.4": [
+        true,
+        [
+          "values"
+        ]
+      ],
+      "initial": [
+        true,
+        [
+          "values"
+        ]
+      ],
+      "v0.5": [
+        true,
+        [
+          "values"
+        ]
+      ]
+    },
+    {
+      "id": "edit-14",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "edit-15",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "edit-16",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        true,
+        [
+          "selection_split"
+        ]
+      ]
+    }
+  ]
+}

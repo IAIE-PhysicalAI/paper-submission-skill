@@ -1,5 +1,12 @@
 # 版本记录
 
+## V0.5
+
+- [独立安装包](releases/paper-submission-v0.5.zip) SHA256 为 `2e60066b9c84b4162773ff4ec4e9c64813d777c15303cb995ad9fc7d1336ba72`。
+- 增加[原表与改句核对](skills/paper-submission/references/quick-check.md)。支持标签和数值绑定，检查方向、单位、相对增幅、上下限和角色互换。
+- 改进中英文混合请求的范围识别，区分稿件背景、只处理的事项和明确排除的改动。旧输入仍可使用。更新时复制完整目录，保留新增的 claim_checks.py。
+- [验证记录](tests/README.md)保留每批首次对照及修复后复测。技能只做本地提示，不替作者作最终判断。
+
 ## V0.4
 
 - [验证与复现](tests/README.md) · [版本源码](https://github.com/IAIE-PhysicalAI/paper-submission-skill/tree/v0.4)。原有安装路径保持不变。

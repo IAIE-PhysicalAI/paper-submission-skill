@@ -26,6 +26,9 @@ for file in [Path('README.md'), Path('CHANGELOG.md'), *Path('best-practices').rg
     for link in re.findall(r'\]\(([^:)]+)\)', content):
         target, _, anchor = link.partition('#')
         dest = file.parent/target if target else file
+        # On the first build the source tree may already link to the output.
+        if args.package and dest.resolve() == args.package.resolve() and not anchor:
+            continue
         assert dest.is_file(), (file, link)
         if anchor:
             headings = re.findall(r'^#+ (.+)$', dest.read_text(encoding='utf8'), re.M)
@@ -61,6 +64,7 @@ for version, batch_score in [('before', 6), ('after', 7)]:
     assert sum(row['correct'] for row in singles) == 4
 print('Entry selection scores verified.')
 subprocess.run([sys.executable, "-B", "tests/behavior.py"], check=True)
+subprocess.run([sys.executable, "-B", "tests/replay.py"], check=True)
 if args.package:
     files = [skill/'SKILL.md', skill/'agents/openai.yaml', *sorted((skill/'references').rglob('*.md'))]
     files.extend([skill/'scripts'/name for name in ('figures.py','route.py','check_edit.py','claim_checks.py')])
@@ -83,4 +87,5 @@ if args.package:
             archive.extractall(folder)
             installed = Path(folder) / skill.name
             subprocess.run([sys.executable, "-B", "tests/behavior.py", str(installed)], check=True)
+            subprocess.run([sys.executable, "-B", "tests/replay.py", str(installed)], check=True)
     print('SHA256', hashlib.sha256(args.package.read_bytes()).hexdigest())

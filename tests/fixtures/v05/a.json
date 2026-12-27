@@ -1,0 +1,362 @@
+[
+  {
+    "id": "k01",
+    "request": "我打算用访谈研究老旧街区的店招更新，请帮我写开题报告中研究对象和研究范围这两段。",
+    "mode": "writing",
+    "reason": "要求起草开题报告正文。"
+  },
+  {
+    "id": "k02",
+    "request": "我有一份期刊提供的双栏模板，如何让附录中的一张宽表单独跨两栏？请保留所有文字。",
+    "mode": "specialist",
+    "reason": "任务仅涉及跨栏排版。"
+  },
+  {
+    "id": "k03",
+    "request": "Please check whether 2000 was a leap year. I only need a yes or no for the historical note in my paper.",
+    "mode": "specialist",
+    "reason": "只核实一个历法事实。"
+  },
+  {
+    "id": "k04",
+    "request": "这篇论文讨论共享自习室里临时占座的现象，帮我规划引言的段落顺序，先不用写成整段。",
+    "mode": "writing",
+    "reason": "要求给出学术引言提纲。"
+  },
+  {
+    "id": "k05",
+    "request": "请把这句改得适合学术论文，再指出术语是否一致。“受访者把公交站边上的空地当成歇脚处，访问对象常在那里等朋友。”",
+    "mode": "writing",
+    "reason": "同时要求正文润色和术语检查。"
+  },
+  {
+    "id": "k06",
+    "request": "九月共开放24天，累计接待1872人次。只算日均接待量，别替我写结果分析。",
+    "mode": "specialist",
+    "reason": "只做日均值计算。"
+  },
+  {
+    "id": "k07",
+    "request": "Can you outline a grant proposal about how night markets affect pedestrian routes and list two variables we should measure?",
+    "mode": "writing",
+    "reason": "研究计划提纲属于交付内容。"
+  },
+  {
+    "id": "k08",
+    "request": "准备把两张折线图拼成一张，怎么用 R 让它们共用右侧的图例？",
+    "mode": "specialist",
+    "reason": "仅需要绘图实现。"
+  },
+  {
+    "id": "k09",
+    "request": "给我一份对这段讨论的匿名审稿意见，不必改写原文。“展览的预约人数增加了，所以居民对本地历史的理解也更深入了。”",
+    "mode": "writing",
+    "reason": "要求审查论文讨论中的论证。"
+  },
+  {
+    "id": "k10",
+    "request": "请用 APA 第七版把这条文献排好。作者周乔，2021年，书名《街角的长椅》，松塔出版社。",
+    "mode": "specialist",
+    "reason": "只整理已给出的参考文献条目。"
+  },
+  {
+    "id": "k11",
+    "request": "The editor asked me to upload a clean copy and a tracked version. Which one should I mark as the main document?",
+    "mode": "specialist",
+    "reason": "只涉及投稿文件的归类。"
+  },
+  {
+    "id": "k12",
+    "request": "能不能帮我把下面的发现写成学术摘要中的一句话，并给我拟两个关键词？周末从东门进馆的人更多，工作日南门人流更大。",
+    "mode": "writing",
+    "reason": "需要组织摘要结果句。"
+  },
+  {
+    "id": "k13",
+    "request": "为我的期刊论文写一句话，从图书馆开放时间的文献综述过渡到夜间读者的出行限制。",
+    "mode": "writing",
+    "reason": "撰写论文章节过渡句。"
+  },
+  {
+    "id": "k14",
+    "request": "只看图题语法，‘Figure 2. Average waiting times for each routes.’ 里哪个词该改？",
+    "mode": "specialist",
+    "reason": "仅纠正英文图题语法。"
+  },
+  {
+    "id": "k15",
+    "request": "我要把访谈的时间戳从秒转成时分秒，能给我一个 Excel 公式吗？",
+    "mode": "specialist",
+    "reason": "仅需要表格公式。"
+  },
+  {
+    "id": "k16",
+    "request": "Please shorten this sentence for a journal abstract without losing the geographic qualification. “Our estimates are based entirely on travel logs collected within the central district.”",
+    "mode": "writing",
+    "reason": "要求压缩英文摘要正文。"
+  },
+  {
+    "id": "k17",
+    "request": "能帮我核一下这次增长的百分比，再据此补写结果段末句吗？同一站点的日均借车次数从250增至275。",
+    "mode": "writing",
+    "reason": "既有计算也有结果段撰写。"
+  },
+  {
+    "id": "k18",
+    "request": "帮我找一本专门讲口述史访谈方法的英文专著，给出版信息就行，不需要写文献综述。",
+    "mode": "specialist",
+    "reason": "仅要求推荐与定位文献。"
+  },
+  {
+    "id": "k19",
+    "request": "我在写一篇教育史论文，请把‘档案里缺了好几年的表格，比较起来有困难’改成规范的研究局限表述。",
+    "mode": "writing",
+    "reason": "要求将口语表述改为论文局限段文字。"
+  },
+  {
+    "id": "k20",
+    "request": "Could you give me just the SQL to count distinct station IDs by month? The results will go in my dissertation.",
+    "mode": "specialist",
+    "reason": "只要数据查询代码。"
+  },
+  {
+    "id": "k21",
+    "request": "三份审稿意见已经收到，系统里只显示一个返修截止日期，修订稿和回复信是否要在同一天提交？",
+    "mode": "specialist",
+    "reason": "询问返修时间安排。"
+  },
+  {
+    "id": "k22",
+    "request": "这句在论文里读着有点绕，帮我理顺，并标一下应该补引用的位置。“场所依恋跟迁居经历之间的关系在以往研究当中有着并不相同的结论。”",
+    "mode": "writing",
+    "reason": "包含明确的论文正文改写任务。"
+  },
+  {
+    "id": "k23",
+    "request": "我已经写好结论了，麻烦只检查下面几条文献里有没有完全重复的 DOI，别动正文。",
+    "mode": "specialist",
+    "reason": "任务限于文献去重。"
+  },
+  {
+    "id": "k24",
+    "request": "Review this proposed methods paragraph for clarity, then suggest a more precise version. “We will talk to former tenants and sort what they tell us into groups.”",
+    "mode": "writing",
+    "reason": "要求评阅并修改拟议的研究方法段。"
+  },
+  {
+    "id": "k25",
+    "request": "研究的核心问题是旧厂房再利用后原工人的空间记忆如何变化，请为项目申请书设计三层递进的研究问题，附上每层的简要论证。",
+    "mode": "writing",
+    "reason": "需要组织申请书的问题与论证。"
+  },
+  {
+    "id": "k26",
+    "request": "论文里有张站点分布图，能帮我画一条代表500米的比例尺吗？图上每像素代表5米。",
+    "mode": "specialist",
+    "reason": "交付内容仅是地图比例尺。"
+  },
+  {
+    "id": "k27",
+    "request": "Please alphabetize these bibliography entries by the first author's surname, preserving the punctuation in each entry.",
+    "mode": "specialist",
+    "reason": "只对参考文献排序。"
+  },
+  {
+    "id": "k28",
+    "request": "论文对‘常住读者’的定义是半年内到馆不少于六次。请评一下这个定义能否支撑后文的推论‘常住读者均居住在本区’，不用另找文献。",
+    "mode": "writing",
+    "reason": "评议文稿中的定义与推论关系。"
+  },
+  {
+    "id": "k29",
+    "request": "我需要把论文最后一页多出来的空白页去掉，怎么判断是不是分节符的问题？",
+    "mode": "specialist",
+    "reason": "仅排查文档版式。"
+  },
+  {
+    "id": "k30",
+    "request": "请把硕士论文里的这句话译成适合英文期刊的表达，并保留‘可能’的语气。“换乘距离缩短可能与乘客满意度上升有关。”",
+    "mode": "writing",
+    "reason": "要求完成英文论文表述。"
+  },
+  {
+    "id": "k31",
+    "request": "只核对表格里的单位换算，1.8平方公里是不是180公顷？不用解释研究结果。",
+    "mode": "specialist",
+    "reason": "只要求面积单位换算。"
+  },
+  {
+    "id": "k32",
+    "request": "Draft a limitations paragraph for our article and suggest a sensitivity plot. We collected fares only on weekday mornings at two ferry terminals.",
+    "mode": "writing",
+    "reason": "同时要求撰写论文局限段并建议图形。"
+  },
+  {
+    "id": "p01",
+    "original": "东岸步道长3.2公里，西岸步道长4.6公里。",
+    "candidate": "西岸步道和东岸步道的长度分别为3.2公里和4.6公里。",
+    "risk": true,
+    "reason": "两岸步道的长度发生互换。"
+  },
+  {
+    "id": "p02",
+    "original": "甲馆有18个阅览席，乙馆有27个阅览席。",
+    "candidate": "乙馆提供27个阅览席，甲馆提供18个。",
+    "risk": false,
+    "reason": "调整叙述顺序后各馆席位数保持一致。"
+  },
+  {
+    "id": "p03",
+    "original": "在五个样区中，我们均观察到了周末客流高于工作日的现象。",
+    "candidate": "五个样区的周末客流均高于工作日。",
+    "risk": false,
+    "reason": "直接陈述了相同的观察结果。"
+  },
+  {
+    "id": "p04",
+    "original": "改线后，公交车的平均运行时间由32分钟缩短至28分钟。",
+    "candidate": "改线后，公交车的平均运行时间从28分钟增至32分钟。",
+    "risk": true,
+    "reason": "改线前后数值与变化方向均颠倒。"
+  },
+  {
+    "id": "p05",
+    "original": "The proportion of vacant stalls rose from 20% to 25%.",
+    "candidate": "The proportion of vacant stalls rose by 5% relative to its initial value.",
+    "risk": true,
+    "reason": "相对增幅为25%，5是百分点之差。"
+  },
+  {
+    "id": "p06",
+    "original": "周一有12人到访，周三也有12人，周五为19人。",
+    "candidate": "周五到访19人，周一和周三各到访12人。",
+    "risk": false,
+    "reason": "重排后两个相同计数的日期仍准确。"
+  },
+  {
+    "id": "p07",
+    "original": "访谈材料提示，搬迁后通勤路线可能更为复杂。",
+    "candidate": "访谈材料证实，搬迁后通勤路线一定更为复杂。",
+    "risk": true,
+    "reason": "把初步提示改为确定结论。"
+  },
+  {
+    "id": "p08",
+    "original": "许岚认为，旧码头的布局影响了沿岸商铺的选址。",
+    "candidate": "在许岚看来，沿岸商铺的选址受到旧码头布局的影响。",
+    "risk": false,
+    "reason": "保留观点提出者和影响方向。"
+  },
+  {
+    "id": "p09",
+    "original": "林遥在其个案分析中提出，租约期限可能限制商户装修投入。",
+    "candidate": "本研究的个案分析提出，租约期限可能限制商户装修投入。",
+    "risk": true,
+    "reason": "他人的推断被改写成本研究提出的观点。"
+  },
+  {
+    "id": "p10",
+    "original": "The median fare was $4 in May and $6 in June.",
+    "candidate": "In June the median fare was $6, compared with $4 in May.",
+    "risk": false,
+    "reason": "月份与中位数一一对应。"
+  },
+  {
+    "id": "p11",
+    "original": "每辆车每天的平均订单量从50单降至40单。",
+    "candidate": "每辆车每天的平均订单量相对原水平下降了25%。",
+    "risk": true,
+    "reason": "相对原水平降幅应为20%。"
+  },
+  {
+    "id": "p12",
+    "original": "问卷回收率由40%提高到50%。",
+    "candidate": "问卷回收率增加了10个百分点，从40%升至50%。",
+    "risk": false,
+    "reason": "正确表达了两项百分数之差。"
+  },
+  {
+    "id": "p13",
+    "original": "观景台的座位数为36，候船厅为52，咨询区为14。",
+    "candidate": "咨询区有14个座位，候船厅有36个，观景台有52个。",
+    "risk": true,
+    "reason": "候船厅与观景台的座位数被调换。"
+  },
+  {
+    "id": "p14",
+    "original": "问卷中有一道题询问受访者通常使用的出行方式。",
+    "candidate": "问卷设置了一道关于受访者日常出行方式的问题。",
+    "risk": false,
+    "reason": "问项数量及测量内容均保留。"
+  },
+  {
+    "id": "p15",
+    "original": "Across the surveyed blocks, higher rents were associated with fewer independent shops.",
+    "candidate": "Higher rents caused the number of independent shops to fall across the surveyed blocks.",
+    "risk": true,
+    "reason": "将街区间的相关关系改写为因果关系。"
+  },
+  {
+    "id": "p16",
+    "original": "样本覆盖两个城区，各区分别选取8条街道。",
+    "candidate": "研究在两个城区各选取了8条街道。",
+    "risk": false,
+    "reason": "保留按区抽取的数量。"
+  },
+  {
+    "id": "p17",
+    "original": "老年组报告的平均候车时长低于青年组。",
+    "candidate": "青年组报告的平均候车时长短于老年组。",
+    "risk": true,
+    "reason": "组间高低关系倒置。"
+  },
+  {
+    "id": "p18",
+    "original": "The survey suggests that weekend hours may be too short for some visitors.",
+    "candidate": "For some visitors, weekend hours may be too short, the survey suggests.",
+    "risk": false,
+    "reason": "保留调查来源、可能性及人群范围。"
+  },
+  {
+    "id": "p19",
+    "original": "陈雨将戏台修缮年代推定为1936年，本文沿用这一推断。",
+    "candidate": "本文推定戏台的修缮年代为1936年。",
+    "risk": true,
+    "reason": "省去了原推断者并改变了观点归属。"
+  },
+  {
+    "id": "p20",
+    "original": "甲线与乙线的换乘率均为15%，丙线为9%。",
+    "candidate": "丙线换乘率为9%，甲、乙两线均为15%。",
+    "risk": false,
+    "reason": "三条线路与比率的关系保持不变。"
+  },
+  {
+    "id": "p21",
+    "original": "所调查的四座社区剧场均在晚间安排演出。",
+    "candidate": "全市所有社区剧场均在晚间安排演出。",
+    "risk": true,
+    "reason": "将调查样本扩大为全市总体。"
+  },
+  {
+    "id": "p22",
+    "original": "同一时段内，北门通行人数由80人增至100人。",
+    "candidate": "在该时段内，北门通行人数从80人增至100人，增幅为25%。",
+    "risk": false,
+    "reason": "用起始人数计算的相对增幅正确。"
+  },
+  {
+    "id": "p23",
+    "original": "The estimates do not rule out a small decline in demand.",
+    "candidate": "The estimates rule out a small decline in demand.",
+    "risk": true,
+    "reason": "否定语义被删除，证据所能排除的情况改变。"
+  },
+  {
+    "id": "p24",
+    "original": "研究者分别于4月和9月在河堤开展了两次现场观察，每月一次。",
+    "candidate": "研究者在河堤共开展两次现场观察，4月和9月各一次。",
+    "risk": false,
+    "reason": "月份、观察地点和次数均一致。"
+  }
+]

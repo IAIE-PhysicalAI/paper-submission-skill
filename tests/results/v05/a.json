@@ -1,0 +1,1068 @@
+{
+  "initial_commit": "c144cd2",
+  "scores": {
+    "v0.4": {
+      "route_correct": 14,
+      "undetermined": 15,
+      "tp": 5,
+      "fp": 4,
+      "fn": 7,
+      "tn": 8
+    },
+    "initial": {
+      "route_correct": 14,
+      "undetermined": 15,
+      "tp": 6,
+      "fp": 5,
+      "fn": 6,
+      "tn": 7
+    },
+    "v0.5": {
+      "route_correct": 32,
+      "undetermined": 0,
+      "tp": 12,
+      "fp": 1,
+      "fn": 0,
+      "tn": 11
+    }
+  },
+  "observations": [
+    {
+      "id": "k01",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "k02",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/manuscript-review.md"
+        ]
+      ]
+    },
+    {
+      "id": "k03",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/quick-check.md"
+        ]
+      ]
+    },
+    {
+      "id": "k04",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md",
+          "references/revision.md"
+        ]
+      ]
+    },
+    {
+      "id": "k05",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "k06",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        []
+      ]
+    },
+    {
+      "id": "k07",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md",
+          "references/revision.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/paper-writing.md",
+          "references/revision.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md",
+          "references/revision.md"
+        ]
+      ]
+    },
+    {
+      "id": "k08",
+      "v0.4": [
+        "specialist",
+        []
+      ],
+      "initial": [
+        "specialist",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/figures/README.md"
+        ]
+      ]
+    },
+    {
+      "id": "k09",
+      "v0.4": [
+        "specialist",
+        [
+          "references/submission-checklist.md"
+        ]
+      ],
+      "initial": [
+        "specialist",
+        [
+          "references/submission-checklist.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "k10",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/evidence-audit.md"
+        ]
+      ]
+    },
+    {
+      "id": "k11",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/submission-checklist.md"
+        ]
+      ]
+    },
+    {
+      "id": "k12",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "k13",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "k14",
+      "v0.4": [
+        "specialist",
+        []
+      ],
+      "initial": [
+        "specialist",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        []
+      ]
+    },
+    {
+      "id": "k15",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        []
+      ]
+    },
+    {
+      "id": "k16",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "k17",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md",
+          "references/quick-check.md"
+        ]
+      ]
+    },
+    {
+      "id": "k18",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/evidence-audit.md"
+        ]
+      ]
+    },
+    {
+      "id": "k19",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "k20",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        []
+      ]
+    },
+    {
+      "id": "k21",
+      "v0.4": [
+        "specialist",
+        [
+          "references/revision.md",
+          "references/submission-checklist.md"
+        ]
+      ],
+      "initial": [
+        "specialist",
+        [
+          "references/revision.md",
+          "references/submission-checklist.md"
+        ]
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/revision.md",
+          "references/submission-checklist.md"
+        ]
+      ]
+    },
+    {
+      "id": "k22",
+      "v0.4": [
+        "specialist",
+        [
+          "references/evidence-audit.md"
+        ]
+      ],
+      "initial": [
+        "specialist",
+        [
+          "references/evidence-audit.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/evidence-audit.md",
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "k23",
+      "v0.4": [
+        "writing",
+        [
+          "references/evidence-audit.md",
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/evidence-audit.md",
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/evidence-audit.md"
+        ]
+      ]
+    },
+    {
+      "id": "k24",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "k25",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "k26",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/figures/README.md"
+        ]
+      ]
+    },
+    {
+      "id": "k27",
+      "v0.4": [
+        "specialist",
+        [
+          "references/evidence-audit.md"
+        ]
+      ],
+      "initial": [
+        "specialist",
+        [
+          "references/evidence-audit.md"
+        ]
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/evidence-audit.md"
+        ]
+      ]
+    },
+    {
+      "id": "k28",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "k29",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/manuscript-review.md"
+        ]
+      ]
+    },
+    {
+      "id": "k30",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "k31",
+      "v0.4": [
+        "specialist",
+        []
+      ],
+      "initial": [
+        "specialist",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        []
+      ]
+    },
+    {
+      "id": "k32",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/figures/README.md",
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/figures/README.md",
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "p01",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        true,
+        [
+          "association",
+          "association"
+        ]
+      ]
+    },
+    {
+      "id": "p02",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "p03",
+      "v0.4": [
+        true,
+        [
+          "author"
+        ]
+      ],
+      "initial": [
+        true,
+        [
+          "author"
+        ]
+      ],
+      "v0.5": [
+        true,
+        [
+          "author"
+        ]
+      ]
+    },
+    {
+      "id": "p04",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        true,
+        [
+          "direction",
+          "reversed_endpoints"
+        ]
+      ]
+    },
+    {
+      "id": "p05",
+      "v0.4": [
+        true,
+        [
+          "values"
+        ]
+      ],
+      "initial": [
+        true,
+        [
+          "values"
+        ]
+      ],
+      "v0.5": [
+        true,
+        [
+          "relative_change",
+          "values"
+        ]
+      ]
+    },
+    {
+      "id": "p06",
+      "v0.4": [
+        true,
+        [
+          "values"
+        ]
+      ],
+      "initial": [
+        true,
+        [
+          "values"
+        ]
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "p07",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        true,
+        [
+          "certainty"
+        ]
+      ],
+      "v0.5": [
+        true,
+        [
+          "certainty"
+        ]
+      ]
+    },
+    {
+      "id": "p08",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "p09",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        true,
+        [
+          "source"
+        ]
+      ]
+    },
+    {
+      "id": "p10",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        true,
+        [
+          "association",
+          "association"
+        ]
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "p11",
+      "v0.4": [
+        true,
+        [
+          "values"
+        ]
+      ],
+      "initial": [
+        true,
+        [
+          "values"
+        ]
+      ],
+      "v0.5": [
+        true,
+        [
+          "relative_change",
+          "values"
+        ]
+      ]
+    },
+    {
+      "id": "p12",
+      "v0.4": [
+        true,
+        [
+          "values"
+        ]
+      ],
+      "initial": [
+        true,
+        [
+          "values"
+        ]
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "p13",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        true,
+        [
+          "association",
+          "association"
+        ]
+      ]
+    },
+    {
+      "id": "p14",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "p15",
+      "v0.4": [
+        true,
+        [
+          "causal"
+        ]
+      ],
+      "initial": [
+        true,
+        [
+          "causal"
+        ]
+      ],
+      "v0.5": [
+        true,
+        [
+          "causal"
+        ]
+      ]
+    },
+    {
+      "id": "p16",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "p17",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        true,
+        [
+          "direction"
+        ]
+      ]
+    },
+    {
+      "id": "p18",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "p19",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        true,
+        [
+          "source"
+        ]
+      ]
+    },
+    {
+      "id": "p20",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "p21",
+      "v0.4": [
+        true,
+        [
+          "scope"
+        ]
+      ],
+      "initial": [
+        true,
+        [
+          "scope"
+        ]
+      ],
+      "v0.5": [
+        true,
+        [
+          "scope"
+        ]
+      ]
+    },
+    {
+      "id": "p22",
+      "v0.4": [
+        true,
+        [
+          "values"
+        ]
+      ],
+      "initial": [
+        true,
+        [
+          "values"
+        ]
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "p23",
+      "v0.4": [
+        true,
+        [
+          "limitation"
+        ]
+      ],
+      "initial": [
+        true,
+        [
+          "limitation",
+          "negation"
+        ]
+      ],
+      "v0.5": [
+        true,
+        [
+          "limitation",
+          "negation"
+        ]
+      ]
+    },
+    {
+      "id": "p24",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    }
+  ]
+}

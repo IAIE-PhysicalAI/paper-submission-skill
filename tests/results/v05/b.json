@@ -1,0 +1,904 @@
+{
+  "initial_commit": "e4ee07b",
+  "scores": {
+    "v0.4": {
+      "route_correct": 13,
+      "undetermined": 7,
+      "tp": 6,
+      "fp": 0,
+      "fn": 6,
+      "tn": 12
+    },
+    "initial": {
+      "route_correct": 16,
+      "undetermined": 5,
+      "tp": 7,
+      "fp": 0,
+      "fn": 5,
+      "tn": 12
+    },
+    "v0.5": {
+      "route_correct": 24,
+      "undetermined": 0,
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "tn": 12
+    }
+  },
+  "observations": [
+    {
+      "id": "p42",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "p17",
+      "v0.4": [
+        "specialist",
+        []
+      ],
+      "initial": [
+        "specialist",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/figures/README.md"
+        ]
+      ]
+    },
+    {
+      "id": "p69",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "specialist",
+        [
+          "references/quick-check.md"
+        ]
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/quick-check.md"
+        ]
+      ]
+    },
+    {
+      "id": "p23",
+      "v0.4": [
+        "specialist",
+        [
+          "references/revision.md"
+        ]
+      ],
+      "initial": [
+        "specialist",
+        [
+          "references/revision.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md",
+          "references/revision.md"
+        ]
+      ]
+    },
+    {
+      "id": "p84",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "p36",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        []
+      ]
+    },
+    {
+      "id": "p51",
+      "v0.4": [
+        "specialist",
+        []
+      ],
+      "initial": [
+        "specialist",
+        []
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "p08",
+      "v0.4": [
+        "specialist",
+        [
+          "references/evidence-audit.md"
+        ]
+      ],
+      "initial": [
+        "specialist",
+        [
+          "references/evidence-audit.md"
+        ]
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/evidence-audit.md"
+        ]
+      ]
+    },
+    {
+      "id": "p93",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/figures/README.md"
+        ]
+      ]
+    },
+    {
+      "id": "p32",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "p78",
+      "v0.4": [
+        "specialist",
+        []
+      ],
+      "initial": [
+        "specialist",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        []
+      ]
+    },
+    {
+      "id": "p14",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "p57",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "p66",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "p21",
+      "v0.4": [
+        "specialist",
+        [
+          "references/manuscript-review.md"
+        ]
+      ],
+      "initial": [
+        "specialist",
+        [
+          "references/manuscript-review.md"
+        ]
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/manuscript-review.md"
+        ]
+      ]
+    },
+    {
+      "id": "p87",
+      "v0.4": [
+        "specialist",
+        [
+          "references/submission-checklist.md"
+        ]
+      ],
+      "initial": [
+        "specialist",
+        [
+          "references/submission-checklist.md"
+        ]
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/submission-checklist.md"
+        ]
+      ]
+    },
+    {
+      "id": "p39",
+      "v0.4": [
+        "specialist",
+        [
+          "references/evidence-audit.md"
+        ]
+      ],
+      "initial": [
+        "specialist",
+        [
+          "references/evidence-audit.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/evidence-audit.md",
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "p62",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "undetermined",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/quick-check.md"
+        ]
+      ]
+    },
+    {
+      "id": "p12",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "p96",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "specialist",
+        [
+          "references/figures/README.md"
+        ]
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/figures/README.md"
+        ]
+      ]
+    },
+    {
+      "id": "p46",
+      "v0.4": [
+        "specialist",
+        [
+          "references/evidence-audit.md"
+        ]
+      ],
+      "initial": [
+        "specialist",
+        [
+          "references/evidence-audit.md"
+        ]
+      ],
+      "v0.5": [
+        "specialist",
+        [
+          "references/evidence-audit.md"
+        ]
+      ]
+    },
+    {
+      "id": "p73",
+      "v0.4": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "p05",
+      "v0.4": [
+        "specialist",
+        []
+      ],
+      "initial": [
+        "specialist",
+        []
+      ],
+      "v0.5": [
+        "specialist",
+        []
+      ]
+    },
+    {
+      "id": "p28",
+      "v0.4": [
+        "undetermined",
+        []
+      ],
+      "initial": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ],
+      "v0.5": [
+        "writing",
+        [
+          "references/paper-writing.md"
+        ]
+      ]
+    },
+    {
+      "id": "e63",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        true,
+        [
+          "actor"
+        ]
+      ]
+    },
+    {
+      "id": "e31",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "e09",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "e48",
+      "v0.4": [
+        true,
+        [
+          "values"
+        ]
+      ],
+      "initial": [
+        true,
+        [
+          "values"
+        ]
+      ],
+      "v0.5": [
+        true,
+        [
+          "values"
+        ]
+      ]
+    },
+    {
+      "id": "e82",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "e25",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        true,
+        [
+          "coverage"
+        ]
+      ]
+    },
+    {
+      "id": "e16",
+      "v0.4": [
+        true,
+        [
+          "causal"
+        ]
+      ],
+      "initial": [
+        true,
+        [
+          "causal"
+        ]
+      ],
+      "v0.5": [
+        true,
+        [
+          "causal"
+        ]
+      ]
+    },
+    {
+      "id": "e70",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "e54",
+      "v0.4": [
+        true,
+        [
+          "values"
+        ]
+      ],
+      "initial": [
+        true,
+        [
+          "values"
+        ]
+      ],
+      "v0.5": [
+        true,
+        [
+          "values"
+        ]
+      ]
+    },
+    {
+      "id": "e95",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "e38",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "e01",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        true,
+        [
+          "bound"
+        ]
+      ]
+    },
+    {
+      "id": "e44",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "e77",
+      "v0.4": [
+        true,
+        [
+          "values"
+        ]
+      ],
+      "initial": [
+        true,
+        [
+          "values"
+        ]
+      ],
+      "v0.5": [
+        true,
+        [
+          "values"
+        ]
+      ]
+    },
+    {
+      "id": "e10",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        true,
+        [
+          "certainty"
+        ]
+      ],
+      "v0.5": [
+        true,
+        [
+          "certainty"
+        ]
+      ]
+    },
+    {
+      "id": "e58",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "e29",
+      "v0.4": [
+        true,
+        [
+          "values"
+        ]
+      ],
+      "initial": [
+        true,
+        [
+          "values"
+        ]
+      ],
+      "v0.5": [
+        true,
+        [
+          "values"
+        ]
+      ]
+    },
+    {
+      "id": "e85",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "e52",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "e34",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        true,
+        [
+          "direction"
+        ]
+      ]
+    },
+    {
+      "id": "e19",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    },
+    {
+      "id": "e72",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        true,
+        [
+          "actor",
+          "selection_split"
+        ]
+      ]
+    },
+    {
+      "id": "e93",
+      "v0.4": [
+        true,
+        [
+          "limitation"
+        ]
+      ],
+      "initial": [
+        true,
+        [
+          "limitation",
+          "negation"
+        ]
+      ],
+      "v0.5": [
+        true,
+        [
+          "limitation",
+          "negation"
+        ]
+      ]
+    },
+    {
+      "id": "e06",
+      "v0.4": [
+        false,
+        []
+      ],
+      "initial": [
+        false,
+        []
+      ],
+      "v0.5": [
+        false,
+        []
+      ]
+    }
+  ]
+}

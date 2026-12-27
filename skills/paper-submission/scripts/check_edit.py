@@ -15,8 +15,8 @@ AUTHOR = r"我们|咱们|\b(?:we|our|ours)\b"
 LIMIT = (r"未(?:做|进行|实施|施加|测量|测|改变|观察|能|验证)|没有|并非|仅限|不支持|"
          r"\b(?:without|no|not|never|only|didn't|cannot)\b")
 SCOPE = r"所有|全部|任意|每(?:一)?(?:个|组|类|种|项)|均(?:可|有|能|与|为|比较)|普遍|任何|全国|各个|一切|无论|\b(?:all|every|always|universal\w*)\b"
-CAUSAL = (r"驱动|导致|造成|引起|致使|决定了|促成|引发|决定着|直接控制|使得|使.{1,20}(?:提高|提升|降低|减少|增加)|独自贡献|证明.{0,18}(?:提高|提升|降低|减少|增加)|归因于|证明.{0,9}因果|"
-          r"\b(?:causes?|caused|induces?|induced|triggers?|triggered|causing|drives?|driven|drove|driving|determines?|leads? to|led to|results? in|responsible for)\b")
+CAUSAL = (r"驱动|导致|造成|引起|致使|决定了|促成|引发|决定着|直接控制|能让|促使|证明.{0,12}使|使得|使.{1,20}(?:提高|提升|降低|减少|增加)|独自贡献|证明.{0,18}(?:提高|提升|降低|减少|增加)|归因于|证明.{0,9}因果|"
+          r"\b(?:causes?|caused|causal effect|induces?|induced|triggers?|triggered|causing|drives?|driven|drove|driving|determines?|leads? to|led to|results? in|responsible for)\b")
 ASSOCIATION = (r"自愿|横断面|同步|共变|正相关|负相关|相关性|一起变化|随.{0,8}变化|相关(?!工作|方法|研究)|伴随|观察性|相关联|"
                r"\b(?:correlat\w*|associat\w*|observational|co.var\w*)\b")
 NO_INTERVENTION = (r"(?:没有|未|无|没做|不曾).{0,12}(?:干预|操纵|主动改变)|"

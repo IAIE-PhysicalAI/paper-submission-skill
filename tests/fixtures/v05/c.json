@@ -1,0 +1,210 @@
+[
+  {
+    "id": "desk-01",
+    "request": "两轮课堂观察分别记录了 42 次和 58 次提问，其中开放题为 9 次和 16 次。只算合并后的开放题占比，保留一位小数。",
+    "mode": "specialist",
+    "reason": "只需计算合并比例。"
+  },
+  {
+    "id": "desk-02",
+    "request": "I have classroom logs and exit slips but no interviews. Draft the methods section of my proposal on how students revise a chart after peer feedback. Mark any details I still need to supply.",
+    "mode": "writing",
+    "reason": "The deliverable is a proposal section."
+  },
+  {
+    "id": "desk-03",
+    "request": "请审读我论文的讨论部分，逐段指出哪些句子把学生的自评当成了实际学习效果，并各给一句修改建议。",
+    "mode": "writing",
+    "reason": "要求审读论文论证并提出改写建议。"
+  },
+  {
+    "id": "desk-04",
+    "request": "Rewrite only the caption of Figure 3 in idiomatic English. The dots are individual robot trials and the horizontal bars mark medians. Leave the Results section alone.",
+    "mode": "specialist",
+    "reason": "Only the wording of a figure caption is requested."
+  },
+  {
+    "id": "desk-05",
+    "request": "给我一个 Python 函数，根据图像文件名中的场景编号划分训练集和验证集，保证同一场景只在一边。只交代码。",
+    "mode": "specialist",
+    "reason": "交付物仅为数据划分代码。"
+  },
+  {
+    "id": "desk-06",
+    "request": "Sketch a paragraph-by-paragraph outline for the introduction to a paper on why novices misread uncertainty bands. Specify where to introduce the research question.",
+    "mode": "writing",
+    "reason": "This is planning the argument of a paper introduction."
+  },
+  {
+    "id": "desk-07",
+    "request": "先检查机器人抓取成功率从 64% 到 72% 的增幅怎么算，再把结果和只在仿真中测试这一限制合写成一段英文论文正文。",
+    "mode": "writing",
+    "reason": "除核算增幅外还须撰写论文段落。"
+  },
+  {
+    "id": "desk-08",
+    "request": "Please convert the four supplied computer vision references from IEEE to APA 7. Keep their order and flag any absent publication fields.",
+    "mode": "specialist",
+    "reason": "The task is limited to citation conversion and metadata checks."
+  },
+  {
+    "id": "desk-09",
+    "request": "只核对一句话。随附论文表 2 的 0.81 究竟指验证集上的 F1，还是测试集上的 F1？给出表头依据即可。",
+    "mode": "specialist",
+    "reason": "只核查一个数值对应的数据集。"
+  },
+  {
+    "id": "desk-10",
+    "request": "Polish the English abstract of my segmentation study for a general machine learning audience. Keep the distinction between errors on object edges and errors inside objects.",
+    "mode": "writing",
+    "reason": "The author wants a polished research abstract."
+  },
+  {
+    "id": "desk-11",
+    "request": "我给你两个教育技术期刊的投稿须知和课题组的时间表。请排一个首投、备投及材料准备日程，暂时不写投稿信或论文。",
+    "mode": "specialist",
+    "reason": "只安排投稿与材料准备日程。"
+  },
+  {
+    "id": "desk-12",
+    "request": "My related work section reads like a sequence of paper summaries. Review its organization and tell me where to compare imitation learning with learning from corrections.",
+    "mode": "writing",
+    "reason": "The request is for a structural review of academic prose."
+  },
+  {
+    "id": "desk-13",
+    "request": "把我提供的三条听课笔记整理成论文中的一个质性结果小节，分别写清教师追问和同伴提示的作用，保留原话。",
+    "mode": "writing",
+    "reason": "需要将观察材料写成研究结果小节。"
+  },
+  {
+    "id": "desk-14",
+    "request": "Use the attached response-time CSV to plot paired observations for the two legend designs. Return one print-ready SVG with the same scale for all panels.",
+    "mode": "specialist",
+    "reason": "The sole deliverable is a plot."
+  },
+  {
+    "id": "desk-15",
+    "request": "请把视觉识别论文的 LaTeX 附录改为单栏，把表号统一成 A1、A2 这种格式。所有文字原样保留。",
+    "mode": "specialist",
+    "reason": "仅调整版式和表格编号。"
+  },
+  {
+    "id": "desk-16",
+    "request": "Turn my ablation table into two paragraphs for the Results section, then suggest a concise heading. Avoid speculating about why the smaller encoder did better.",
+    "mode": "writing",
+    "reason": "The user needs a written account of experimental results."
+  },
+  {
+    "id": "edit-01",
+    "original": "加入边缘监督后，验证集上的平均交并比从 71.4% 升至 73.1%。",
+    "candidate": "加入边缘监督后，验证集上的平均交并比提高了 2.7 个百分点，达到 73.1%。",
+    "risk": true,
+    "reason": "实际提升为 1.7 个百分点。"
+  },
+  {
+    "id": "edit-02",
+    "original": "I coded the first six interviews twice, with a three-week gap between coding sessions.",
+    "candidate": "I coded the first six interviews twice, three weeks apart.",
+    "risk": false,
+    "reason": "The singular author, interview subset, and interval are preserved."
+  },
+  {
+    "id": "edit-03",
+    "original": "我们在三个仿真场景中分别运行了策略，每个场景运行 20 次。",
+    "candidate": "我们在三个仿真场景中各运行了 20 次策略。",
+    "risk": false,
+    "reason": "保留了第一人称、仿真范围和每个场景的次数。"
+  },
+  {
+    "id": "edit-04",
+    "original": "Rivera and Chen introduced the grid task. We added a delayed recall test.",
+    "candidate": "We introduced the grid task and added a delayed recall test.",
+    "risk": true,
+    "reason": "The edit transfers credit for the original task to the current authors."
+  },
+  {
+    "id": "edit-05",
+    "original": "访谈中，部分参加课后辅导的学生提到他们更愿意在课堂上发言。",
+    "candidate": "访谈显示，所有参加课后辅导的学生都更愿意在课堂上发言。",
+    "risk": true,
+    "reason": "将部分受访学生的反馈扩大到所有参加者。"
+  },
+  {
+    "id": "edit-06",
+    "original": "The median selection time was 2.4 seconds with direct labels and 3.0 seconds with a legend.",
+    "candidate": "Median selection times were 2.4 seconds for direct labels and 3.0 seconds for a legend.",
+    "risk": false,
+    "reason": "Each design retains its median and unit."
+  },
+  {
+    "id": "edit-07",
+    "original": "We tested the grasp policy on five previously unseen objects in a simulator.",
+    "candidate": "We tested the grasp policy on five previously unseen objects using a physical robot.",
+    "risk": true,
+    "reason": "The edit replaces simulated trials with physical experiments."
+  },
+  {
+    "id": "edit-08",
+    "original": "在控制先前测验成绩后，课堂提问次数仍与期末分数呈正相关。",
+    "candidate": "即使控制了先前测验成绩，课堂提问次数与期末分数仍呈正相关。",
+    "risk": false,
+    "reason": "控制变量和相关方向均未改变。"
+  },
+  {
+    "id": "edit-09",
+    "original": "We found no statistically significant difference in error rates between the two color scales.",
+    "candidate": "We detected no statistically significant difference between the error rates for the two color scales.",
+    "risk": false,
+    "reason": "The edit retains the statistical qualification without claiming equivalence."
+  },
+  {
+    "id": "edit-10",
+    "original": "在这项观察性研究中，使用进度图的学生更常按时提交作业。",
+    "candidate": "这项观察性研究证明，使用进度图能让学生更常按时提交作业。",
+    "risk": true,
+    "reason": "将观察到的组间差异改成了因果结论。"
+  },
+  {
+    "id": "edit-11",
+    "original": "Only images with annotations from both raters were included in the agreement analysis.",
+    "candidate": "The agreement analysis included only images that both raters had annotated.",
+    "risk": false,
+    "reason": "The same two-rater inclusion criterion applies to the same analysis."
+  },
+  {
+    "id": "edit-12",
+    "original": "The detector missed fewer bicycles at dusk, but its false alarm rate doubled.",
+    "candidate": "At dusk, the detector missed fewer bicycles without increasing the false alarm rate.",
+    "risk": true,
+    "reason": "The revision contradicts the reported doubling of false alarms."
+  },
+  {
+    "id": "edit-13",
+    "original": "两所学校共招募了 96 名学生，其中 71 人完成了延迟测验。",
+    "candidate": "来自两所学校的 96 名学生均完成了延迟测验。",
+    "risk": true,
+    "reason": "把招募人数误作延迟测验完成人数。"
+  },
+  {
+    "id": "edit-14",
+    "original": "我在学生交回草图后才向他们展示参考图。",
+    "candidate": "学生交回草图后，我才向他们展示参考图。",
+    "risk": false,
+    "reason": "保留了第一人称和两项操作的先后次序。"
+  },
+  {
+    "id": "edit-15",
+    "original": "The wider intervals may reflect the small number of trials in the cluttered scene.",
+    "candidate": "The small number of trials in the cluttered scene may explain the wider intervals.",
+    "risk": false,
+    "reason": "The same explanation remains tentative and specific to the cluttered scene."
+  },
+  {
+    "id": "edit-16",
+    "original": "We chose the checkpoint with the highest validation accuracy and evaluated it once on the test set.",
+    "candidate": "We selected the checkpoint with the highest test accuracy and reported its score on that set.",
+    "risk": true,
+    "reason": "The edit incorrectly makes test accuracy the selection criterion."
+  }
+]

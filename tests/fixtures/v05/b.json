@@ -1,0 +1,314 @@
+[
+  {
+    "id": "p42",
+    "request": "Draft a short limitations paragraph for our paper. We tested the controller in simulation and used just one gripper model.",
+    "mode": "writing",
+    "reason": "The requested output is prose for a specific manuscript section."
+  },
+  {
+    "id": "p17",
+    "request": "将论文中的三张时延曲线图排成一行，统一纵轴范围，保留原图注。",
+    "mode": "specialist",
+    "reason": "任务仅涉及图形排版和坐标轴设置。"
+  },
+  {
+    "id": "p69",
+    "request": "Can you check whether the original Transformer paper appeared at NeurIPS in 2017? I only need a yes or no and the proceedings link.",
+    "mode": "specialist",
+    "reason": "The user wants verification of one bibliographic fact."
+  },
+  {
+    "id": "p23",
+    "request": "我在写工科硕士开题报告，想研究仿真步长对抓取策略评估的影响。帮我列出研究内容和技术路线两节的提纲。",
+    "mode": "writing",
+    "reason": "需要组织开题报告两个章节的论述结构。"
+  },
+  {
+    "id": "p84",
+    "request": "这段讨论从测试误差降低直接跳到模型更可靠。请指出推理上缺了什么，并给出一句更稳妥的改写。",
+    "mode": "writing",
+    "reason": "需要评议论文论证并改写学术表述。"
+  },
+  {
+    "id": "p36",
+    "request": "My LaTeX algorithm breaks at the nested loop. Find the missing closing command and leave the pseudocode alone.",
+    "mode": "specialist",
+    "reason": "This is a syntax repair with no prose revision."
+  },
+  {
+    "id": "p51",
+    "request": "Turn these lab notes into the opening of a Methods section. Also suggest a caption for the apparatus photo.",
+    "mode": "writing",
+    "reason": "Drafting the Methods section is a substantive writing goal alongside the caption."
+  },
+  {
+    "id": "p08",
+    "request": "把这 15 条参考文献按 GB/T 7714 顺序编码制整理好，合并重复条目。",
+    "mode": "specialist",
+    "reason": "只要求规范参考文献格式并去重。"
+  },
+  {
+    "id": "p93",
+    "request": "请用矢量图画出双臂机器人仿真台的俯视示意图，根据我标好的坐标放置相机和工件。",
+    "mode": "specialist",
+    "reason": "交付物仅为装置示意图。"
+  },
+  {
+    "id": "p32",
+    "request": "Review the introduction as a skeptical reader. Where does the motivation for testing unseen camera angles get lost? Please leave the wording intact.",
+    "mode": "writing",
+    "reason": "The request is for a critique of the introduction’s argument, even without rewriting."
+  },
+  {
+    "id": "p78",
+    "request": "For the appendix, calculate the median and interquartile range of these 40 runtime measurements. Return two numbers.",
+    "mode": "specialist",
+    "reason": "The sole deliverable is a numerical summary."
+  },
+  {
+    "id": "p14",
+    "request": "帮我润色摘要最后两句，保留“在给定载荷范围内”这一限定，字数不要增加。",
+    "mode": "writing",
+    "reason": "要求在保留限定条件的前提下润色摘要。"
+  },
+  {
+    "id": "p57",
+    "request": "Sketch a one-page fellowship proposal on measuring annotation drift. Give each paragraph a purpose and a suggested opening sentence.",
+    "mode": "writing",
+    "reason": "The user needs a paragraph plan and draft prose for an academic proposal."
+  },
+  {
+    "id": "p66",
+    "request": "先核一下表中相对降幅怎么算，再把这组消融实验写成一段适合放在结果节的文字。",
+    "mode": "writing",
+    "reason": "核算数值后还需要撰写论文结果段。"
+  },
+  {
+    "id": "p21",
+    "request": "Create a two-column camera-ready layout for the supplied manuscript. Keep every sentence and heading exactly as submitted.",
+    "mode": "specialist",
+    "reason": "The task is confined to page layout."
+  },
+  {
+    "id": "p87",
+    "request": "投稿系统里有匿名稿、作者信息页和补充材料三个上传栏。请根据文件名给我列一份上传顺序清单。",
+    "mode": "specialist",
+    "reason": "只需要整理投稿文件和上传步骤。"
+  },
+  {
+    "id": "p39",
+    "request": "组会反馈说我的相关工作像在逐篇报菜名。请按评估协议的差异重组这四段，保留原来的引文编号。",
+    "mode": "writing",
+    "reason": "需要重组相关工作中的文献综述和比较逻辑。"
+  },
+  {
+    "id": "p62",
+    "request": "只核实一件事，ImageNet 的 ILSVRC 2012 分类任务是否有 1000 个类别？请附官方出处。",
+    "mode": "specialist",
+    "reason": "仅需核实一个数据集事实并给出来源。"
+  },
+  {
+    "id": "p12",
+    "request": "Polish this single sentence in the abstract so readers can tell which of the two models was frozen during adaptation.",
+    "mode": "writing",
+    "reason": "The task is a targeted academic prose edit to remove ambiguity."
+  },
+  {
+    "id": "p96",
+    "request": "Draw a vector flowchart of the evaluation pipeline from this list of blocks. Use my labels verbatim.",
+    "mode": "specialist",
+    "reason": "The requested output is only a diagram."
+  },
+  {
+    "id": "p46",
+    "request": "Find the DOIs for the three papers cited in this paragraph and return only their BibTeX entries.",
+    "mode": "specialist",
+    "reason": "The user wants reference retrieval and formatting only."
+  },
+  {
+    "id": "p73",
+    "request": "请检查论文结论有没有把仿真观察说成实机验证，逐句标出证据撑不住的地方。",
+    "mode": "writing",
+    "reason": "需要逐句评议结论中论断与证据的关系。"
+  },
+  {
+    "id": "p05",
+    "request": "附录这段 Python 在列表推导式处报 SyntaxError，帮我改到能解析就行。",
+    "mode": "specialist",
+    "reason": "仅需修复代码语法。"
+  },
+  {
+    "id": "p28",
+    "request": "I have a table of error rates and a rough paragraph. Rework the paragraph for a journal audience and flag any claims that need another experiment.",
+    "mode": "writing",
+    "reason": "The user asks for prose revision and an assessment of evidential support."
+  },
+  {
+    "id": "e63",
+    "original": "规划器生成候选轨迹，控制器剔除超出关节限位的轨迹。",
+    "candidate": "控制器生成候选轨迹，规划器剔除超出关节限位的轨迹。",
+    "risk": true,
+    "reason": "规划器与控制器的职责被对调。"
+  },
+  {
+    "id": "e31",
+    "original": "We measured latency after the first 20 requests had been discarded.",
+    "candidate": "We measured latency after discarding the first 20 requests.",
+    "risk": false,
+    "reason": "The warm-up count and timing of measurement are preserved."
+  },
+  {
+    "id": "e09",
+    "original": "在所有试验中，我们都将采样频率固定为 200 Hz。",
+    "candidate": "所有试验中，我们均将采样频率固定为 200 Hz。",
+    "risk": false,
+    "reason": "只精简措辞，试验范围、采样频率和作者人称均保留。"
+  },
+  {
+    "id": "e48",
+    "original": "The encoder took 8 ms per frame, and the decoder took 3 ms per frame.",
+    "candidate": "The encoder and decoder took 3 and 8 ms per frame, respectively.",
+    "risk": true,
+    "reason": "The two per-frame times are assigned to the opposite components."
+  },
+  {
+    "id": "e82",
+    "original": "The effect was small and may reflect variation across seeds.",
+    "candidate": "The small effect may reflect variation across seeds.",
+    "risk": false,
+    "reason": "The revision retains both the effect size description and the tentative interpretation."
+  },
+  {
+    "id": "e25",
+    "original": "我们在三种室内布局中的两种观察到了性能提升。",
+    "candidate": "我们在三种室内布局中均观察到了性能提升。",
+    "risk": true,
+    "reason": "提升的范围从三种布局中的两种扩大到全部三种。"
+  },
+  {
+    "id": "e16",
+    "original": "Longer queues were associated with higher tail latency.",
+    "candidate": "Longer queues led to higher tail latency.",
+    "risk": true,
+    "reason": "An observed association becomes a causal claim."
+  },
+  {
+    "id": "e70",
+    "original": "当负载低于 5 N 时，两种方法的误差相近。",
+    "candidate": "负载低于 5 N 时，两种方法的误差相近。",
+    "risk": false,
+    "reason": "删去连接词后，严格小于的条件和比较关系不变。"
+  },
+  {
+    "id": "e54",
+    "original": "仿真器每隔 4 ms 更新一次接触力。",
+    "candidate": "仿真器每隔 4 μs 更新一次接触力。",
+    "risk": true,
+    "reason": "时间单位由毫秒变为微秒，更新间隔缩短至原来的千分之一。"
+  },
+  {
+    "id": "e95",
+    "original": "Only runs that reached the target within 30 s were counted as successes.",
+    "candidate": "Only runs reaching the target within 30 s were counted as successes.",
+    "risk": false,
+    "reason": "The success criterion and time limit are unchanged."
+  },
+  {
+    "id": "e38",
+    "original": "我们分别在训练前和训练后对传感器进行了校准。",
+    "candidate": "我们在训练前后分别校准了传感器。",
+    "risk": false,
+    "reason": "两次校准的对象和时点一致。"
+  },
+  {
+    "id": "e01",
+    "original": "The baseline required at least twice as much memory as the compressed model.",
+    "candidate": "The baseline required at most twice as much memory as the compressed model.",
+    "risk": true,
+    "reason": "A lower bound on relative memory use becomes an upper bound."
+  },
+  {
+    "id": "e44",
+    "original": "We report the mean of five runs for each setting.",
+    "candidate": "For each setting, we report the mean of five runs.",
+    "risk": false,
+    "reason": "The author voice, aggregation method and run count remain the same."
+  },
+  {
+    "id": "e77",
+    "original": "The error rate fell by 2 percentage points after calibration.",
+    "candidate": "The error rate fell by 2% after calibration.",
+    "risk": true,
+    "reason": "An absolute change in a rate is recast as a relative reduction."
+  },
+  {
+    "id": "e10",
+    "original": "这组结果提示，边界处的振荡可能源于插值误差。",
+    "candidate": "这组结果证实，边界处的振荡源于插值误差。",
+    "risk": true,
+    "reason": "推测性的解释被改成已证实的结论。"
+  },
+  {
+    "id": "e58",
+    "original": "表 3 给出了各模型在验证集上的平均绝对误差。",
+    "candidate": "表 3 列出了各模型在验证集上的平均绝对误差。",
+    "risk": false,
+    "reason": "替换叙述动词后，表号、数据划分和指标都保持一致。"
+  },
+  {
+    "id": "e29",
+    "original": "We excluded 14 trajectories with missing timestamps.",
+    "candidate": "We excluded 41 trajectories with missing timestamps.",
+    "risk": true,
+    "reason": "The number of excluded trajectories changes from 14 to 41."
+  },
+  {
+    "id": "e85",
+    "original": "我们仅使用模拟数据训练策略，在实机上评估策略。",
+    "candidate": "我们仅用模拟数据训练策略，并在实机上评估该策略。",
+    "risk": false,
+    "reason": "训练数据来源与评估环境均未改变。"
+  },
+  {
+    "id": "e52",
+    "original": "The two estimators had similar bias, but the second had lower variance.",
+    "candidate": "The estimators had similar bias, but the second had lower variance.",
+    "risk": false,
+    "reason": "The comparison still distinguishes similar bias from lower variance for the second estimator."
+  },
+  {
+    "id": "e34",
+    "original": "在低照度下，方法甲的召回率略低于方法乙。",
+    "candidate": "在低照度下，方法乙的召回率略低于方法甲。",
+    "risk": true,
+    "reason": "比较双方调换后，召回率优劣关系反转。"
+  },
+  {
+    "id": "e19",
+    "original": "与未剪枝模型相比，剪枝模型的推理时间缩短了约 12%。",
+    "candidate": "相较于未剪枝模型，剪枝模型的推理时间缩短了约 12%。",
+    "risk": false,
+    "reason": "参照模型、降幅和近似程度均保留。"
+  },
+  {
+    "id": "e72",
+    "original": "验证集用于选择停止训练的轮次，测试集仅用于最终评估。",
+    "candidate": "测试集用于选择停止训练的轮次，验证集仅用于最终评估。",
+    "risk": true,
+    "reason": "用于早停和最终评估的数据集被互换。"
+  },
+  {
+    "id": "e93",
+    "original": "We found no evidence that the two policies differed in success rate.",
+    "candidate": "We found that the two policies had identical success rates.",
+    "risk": true,
+    "reason": "A lack of evidence for a difference is presented as evidence of exact equality."
+  },
+  {
+    "id": "e06",
+    "original": "The calibration step was omitted in experiments conducted outdoors.",
+    "candidate": "The calibration step was omitted in outdoor experiments.",
+    "risk": false,
+    "reason": "The shorter wording preserves the setting and the omitted procedure."
+  }
+]

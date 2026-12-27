@@ -1,10 +1,23 @@
 # 学术论文写作与投稿 · Paper Submission
 
-**V0.4** · [验证记录](tests/README.md) · [下载独立安装包](releases/paper-submission-v0.4.zip)
+**V0.5** · [验证记录](tests/README.md) · [下载独立安装包](releases/paper-submission-v0.5.zip)
 
 把一条论文结论追溯到具体表格、实验条件和原始数据。适合准备初稿、核对投稿 PDF、整理审稿意见和写英文回复的研究者。
 
 [查看技能](skills/paper-submission/SKILL.md) · [真实论文改稿](examples/ACT计数复核.md) · [同稿盲评](tests/gray.md) · [版本记录](CHANGELOG.md)
+
+## 快速试用
+
+复制这条请求即可试用。下面的候选句故意调换了两项任务的数值。
+
+```text
+用 $paper-submission 核对这句论文结果，只给最小改句和表格依据。
+表 II 的末阶段成功率为 Open Cup 84%，Thread Velcro 20%。
+候选句为 “The success rates were 20% for Open Cup and 84% for Thread Velcro.”
+保留任务名称、比较范围和原来的英文句式。
+```
+
+应改为 “The success rates were 84% for Open Cup and 20% for Thread Velcro.” 两个数字都在表里，检查时要看它们属于哪项任务。[案例和本地使用方法](skills/paper-submission/references/quick-check.md) · [原表核对](examples/ACT论文案例.md)
 
 ## 工作流程
 
@@ -39,7 +52,7 @@
 分别给出草图、英文图注和需要补充的材料。把设想和实测结果分开标注。
 ```
 
-## 一分钟试用
+## 审查自己的论文
 
 在安装了技能的项目里，附上论文后输入下面的请求。
 
@@ -72,16 +85,17 @@ ACT 论文报告了六项实机任务。表 I 列出两项，表 II 有四个任
 
 ## 哪些效果已经测过
 
+- **V0.5 回归测试**。在参与调试的合成样例中，本地脚本判对 72/72 条任务类型，提示了 32/32 条有风险的改写。32 条保留原意的改写里有 1 条因删去“我们”触发提醒。[首次对照、复测和局限](tests/README.md)
 - **语料筛查**。对 3,439 篇稿件的 12,733 条记录做关键词统计，其中 111 篇是机器人方向候选稿件。另对两篇触觉论文的部分评审和回复做了人工回查。[筛选方法与局限](examples/公开评审样本.md)
 - **模型试验**。前期 34 组本地对照中，新短题上通用提示答对 1/6，简化规则答对 2/6。样本量小，尚缺真实用户盲评。下方 ACT 案例另外检验修错和保护正确文本。[实验报告](tests/README.md) · [ACT 对照](examples/ACT计数复核.md)
-- **V0.4 验证**。旧版十题逐题判断 4/10，本版 [8/10](tests/results/single-v04.json)，整组仍为 [7/10](tests/results/route-v04.json)。开发题使用 Qwen2.5 1.5B，只测入口提示。完整技能含[本地核对工具](skills/paper-submission/references/quick-check.md)和[四篇 ICLR 评审回查](examples/ICLR版本回查.md)。
+- **历史入口测试**。V0.3 十题逐题判断 4/10，V0.4 [8/10](tests/results/single-v04.json)，整组仍为 [7/10](tests/results/route-v04.json)。开发题使用 Qwen2.5 1.5B，只测入口提示。完整技能含[本地核对工具](skills/paper-submission/references/quick-check.md)和[四篇 ICLR 评审回查](examples/ICLR版本回查.md)。
 
 ## 安装
 
 ### Codex 项目内安装
 
 1. 下载或克隆本仓库。使用 GitHub 仓库页面的 **Code → Download ZIP** 也可以。
-2. 把 `skills/paper-submission/` 整个目录复制到目标项目的 `.agents/skills/`。完成后应能找到 `.agents/skills/paper-submission/SKILL.md`。如果拿到的是单独的 `paper-submission-v0.4.zip` 安装包，解压后直接复制其中的 `paper-submission/`。
+2. 把 `skills/paper-submission/` 整个目录复制到目标项目的 `.agents/skills/`。完成后应能找到 `.agents/skills/paper-submission/SKILL.md`。如果拿到的是单独的 `paper-submission-v0.5.zip` 安装包，解压后直接复制其中的 `paper-submission/`。
 3. 在目标项目打开 Codex，使用 `$paper-submission`。若列表未刷新，重新打开 Codex。
 
 项目内的安装只在该工作目录的 Skill 发现范围内生效。手动更新时，用新版本的完整技能目录替换旧版本。如有自定义规则，替换前先备份或合并。
@@ -179,7 +193,7 @@ ACT 论文报告了六项实机任务。表 I 列出两项，表 II 有四个任
 优先把在真实稿件上遇到的问题私下发给 Skill 维护者。请注明使用的版本、工具、稿件阶段，以及一条你认为最有用或最需要改的意见。若能提供脱敏的原句和期望修改，更容易复现。
 
 ```text
-版本与工具：V0.4 / Codex
+版本与工具：V0.5 / Codex
 稿件阶段：
 有帮助的一条及原因：
 误判、遗漏或无法执行的一条：
