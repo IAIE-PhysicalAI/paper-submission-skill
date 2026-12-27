@@ -9,15 +9,15 @@ VALUE = re.compile(
     r"(?<![A-Za-z0-9.])" + NUMBER +
     r"(?:[eE][-+]?\d+)?(?:\s*/\s*\d+)?"
     r"(?:\s*(?:%|个?百分点|毫秒|分钟|千克|毫米|厘米|小时|公里|千米|米|秒|克|天|倍|人次|人|单|次|件|份|台|条|组|帧|样本|"
-    r"percentage points?|milliseconds?|seconds?|minutes?|ms|µs|μs|ns|mm|cm|kg|kHz|Hz|MHz|GHz|GB|MB|KB|kB|km|fps|m|s)(?![A-Za-z]))?"
+    r"percentage points?|milliseconds?|seconds?|minutes?|ms|µs|μs|ns|mm|cm|kg|kHz|Hz|MHz|GHz|GB|MB|KB|kB|km|fps|kW|mW|W|N|kN|Pa|kPa|MPa|J|mJ|V|mV|K|°C|°F|rad|m/s|m|s)(?![A-Za-z]))?"
 )
 HEDGE = (r"可能|或许|尚不|有望|初步|似乎|推测|未必|提示|倾向于|"
          r"\b(?:may|might|could|possibly|potentially|preliminary|suggests?|appears?|seems?|likely)\b")
 UP = r"上升|增加|增长|增幅|升高|升至|增至|延长|长于|提高|提升|高于|优于|超过|大于|\b(?:rose|risen|increase[ds]?|higher|greater|grew|outperform(?:ed|s)?)\b"
 DOWN = r"下降|降低|减少|降幅|降至|缩短|短于|低于|小于|不及|\b(?:fell|fallen|decrease[ds]?|decline[ds]?|dropped|lower|less|reduced|shorter)\b"
-OWNER = re.compile(r"我们|本研究|本文|\b(?:[Ww]e|[Oo]ur)\b|\b[A-Z][A-Za-z-]+(?: et al\.?|\s*等)|[\u4e00-\u9fff]{1,3}等人")
-VERBS = re.compile(r"训练|测量|标注|评估|采集|收集|报道|报告|开发|验证|复现|提出|设计|测试|"
-                   r"\b(?:train|measur|annotat|evaluat|collect|report|develop|validat|replicat|propos|design|test)\w*\b", re.I)
+OWNER = re.compile(r"我们|本研究|本文|[一-龥]{1,4}(?:器|模块|网络|模型|数据集|集)(?=仅?用于|负责|生成|输出|训练|识别|检测|计算|过滤|剔除|执行)|\b(?:[Ww]e|[Oo]ur|[Tt]hey|[Tt]heir|[Ee]ncoder|[Dd]ecoder|[Cc]ontroller|[Pp]lanner|[Tt]est set|[Vv]alidation set)\b|\b[A-Z][A-Za-z-]+(?: et al\.?|\s*等)|[\u4e00-\u9fff]{1,3}等人")
+VERBS = re.compile(r"生成|过滤|剔除|计算|执行|识别|检测|输出|训练|测量|标注|评估|采集|收集|报道|报告|开发|验证|复现|提出|设计|测试|"
+                   r"\b(?:generat|filter|predict|classif|train|measur|annotat|evaluat|collect|report|develop|validat|replicat|propos|design|test)\w*\b", re.I)
 # A split on commas also separates independent "label: value" pairs.
 BREAK = r"[,，;；。!?！？\n]|\.(?=\s|$)(?<!al\.)|\s+(?:whereas|while|and|but)\s+|而|以及"
 TOKEN = re.compile(r"[A-Za-z][A-Za-z0-9_-]*|[甲乙丙丁][组类]?|[\u4e00-\u9fff]{2,}")
@@ -79,7 +79,8 @@ def comparison(text):
     label = r"(?:[A-Za-z][A-Za-z0-9_-]*|[\u4e00-\u9fff]{1,5}组|[甲乙丙丁])"
     rel = r"高于|大于|多于|长于|超过|低于|小于|少于|短于|higher than|greater than|more than|lower than|less than|shorter than"
     pattern = rf"({label})(?:的|报告的)?[^,。;.\n]{{0,16}}?({rel})\s*({label})"
-    text = re.sub(r"\b(?:Model|Method|System|Group|Team|Robot)\s+(?=[A-Z]\b)", "", text)
+    text = re.sub(r"\b(?:Model|Method|System|Group|Team|Robot)\s+(?=[A-Z]\b)|(?:方法|模型|组别|模块|策略|方案)\s*(?=[甲乙丙丁A-Z])", "", text)
+    text = re.sub(r"\b(higher|greater|more|lower|less|shorter) (?:[a-z-]+ ){1,3}than\b", r"\1 than", text)
     m = re.search(pattern, text)
     if not m:
         return None
@@ -146,7 +147,8 @@ def owners(text):
     result = {}
     for clause in re.split(BREAK, text):
         names = OWNER.findall(clause)
-        verbs = VERBS.findall(clause)
+        purpose = re.search(r"(?:用于|负责|used for|used to)\s*(.+)$", clause, re.I)
+        verbs = [purpose[1].strip()] if purpose else VERBS.findall(clause)
         if len(names) == len(verbs) == 1:
             result.setdefault(names[0].lower(), set()).add(verbs[0].lower())
     return result
@@ -169,6 +171,15 @@ def inspect_pairs(src, dst, warn):
         if re.search(regex, src, re.I) and not re.search(regex, dst, re.I):
             warn(tag)
     compare_direction(src, dst, warn)
+    lower = r"至少|不低于|不少于|下限|\bat least\b|\bno (?:less|fewer) than\b|≥|>="
+    upper = r"至多|最多|不超过|上限|\bat most\b|\bno more than\b|≤|<="
+    def bound(text):
+        return bool(re.search(lower, text, re.I)), bool(re.search(upper, text, re.I))
+    if bound(src) != bound(dst) and any(bound(src)):
+        warn("bound")
+    if re.search(r"(?:其中|中的|中有)\s*[一二两三四五六七八九十\d]+(?:种|个|组|次|项|类)", src):
+        if re.search(r"均|全都|无一例外", dst) and not re.search(r"均|全都|无一例外", src):
+            warn("coverage")
     # A named source may disappear even when the manuscript already contains “we”.
     if re.search(r"本文|本研究|我们|\bwe\b", dst, re.I):
         for name in re.findall(r"(?:^|[。;，,])([一-龥]{2,3}?)(?=在其|将.{0,12}推定|认为|指出|提出)", src):

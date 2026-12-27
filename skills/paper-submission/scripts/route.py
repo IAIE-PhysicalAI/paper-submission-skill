@@ -5,7 +5,7 @@ import sys
 import unicodedata
 
 TOPIC = (
-    r"论文|文章|研究报告|开题报告|稿件|正文|文稿|改稿|初稿|全文|段落|提案|申请书|摘要|引言|绪论|综述|"
+    r"论文|文章|研究报告|开题报告|稿件|正文|文稿|改稿|初稿|全文|段落|这.{0,2}段|提案|申请书|摘要|引言|绪论|综述|"
     r"局限|贡献|结语|研究问题|研究背景|研究目标|研究目的|研究假设|文献回顾|小节|相关工作|"
     r"方法(?:段|部分|章节|节)|实验(?:段|结果|部分|章节)|结果(?:段|节|部分|分析)|段结果|"
     r"实证分析|分析段|段话|段文字|研究计划|研究方案|讨论|结论|提纲|大纲|推论|学术表达|期刊表达|"
@@ -15,9 +15,9 @@ TOPIC = (
 )
 ACTION = (
     r"写|撰|拟|起草|补充|扩展|评价|评估|点评|建议|审视|读一下|读一遍|把关|调整措辞|精炼|"
-    r"压到|缩短|组织|规划|设计|通读|评议|评析|校对|审[查阅核稿]|评[审阅]|润色|修改|修订|改|"
+    r"压到|缩短|列出.{0,18}(?:提纲|大纲)|组织|规划|设计|通读|评议|评析|校对|审[查阅核稿]|评[审阅]|润色|修改|修订|改|"
     r"整理|生成|优化|精简|压缩|扩充|翻译|译成|给出.{0,8}替换|评一下|纠正|检查|重组|梳理|理顺|重构|打磨|"
-    r"\b(?:draft|write|revise|edit|rewrite|review|polish|improve|translate|"
+    r"\b(?:draft|sketch|turn|write|revise|edit|rewrite|review|polish|improve|translate|"
     r"critique|assess|evaluate|outline|compose|condense|expand|refine|rework|restructure|"
     r"rephrase|reword|tighten|shorten|proofread|check|summari[sz]e)\b"
 )
@@ -32,7 +32,7 @@ SPECIAL = {
         r"栏宽|跨.{0,2}栏|字号|\b(?:orphan|widow|layout|formatting|line break|font size|margin|spacing|two.column)s?\b"
     ),
     "figures/README.md": (
-        r"画图|绘图|制图|作图|审图|图例|方法图|动机图|架构图|流程图|配色|框图|比例尺|折线图|柱状图|散点图|"
+        r"画图|绘图|制图|作图|审图|图例|矢量图|示意图|曲线图|分布图|坐标轴|方法图|动机图|架构图|流程图|配色|框图|比例尺|折线图|柱状图|散点图|"
         r"画.{0,8}图|chart|plot\b|diagram|figure design|(?:review|check|critique|create|make|draw|design|sketch|plot).{0,24}figure(?! caption)"
     ),
     "evidence-audit.md": (
@@ -41,7 +41,7 @@ SPECIAL = {
     ),
     "mechanistic-evidence.md": r"因果|探针|干预|共变|causal|causation|intervention|probe\b",
     "quick-check.md": (
-        r"(?:核[查对实]|复核|查|验证|核验|核一下).{0,16}(?:断言|主张|事实|数值|数字|百分|比例|数目|计数|说法|句|"
+        r"只核实|核实.{0,8}事|官方出处|(?:核[查对实]|复核|查|验证|核验|核一下).{0,16}(?:断言|主张|事实|数值|数字|百分|比例|数目|计数|说法|句|"
         r"数据|差值|准确率|正确率|是否属实)|验算|[复核]算|fact.check|check whether|"
         r"(?:verify|validate|check).{0,25}(?:claim|statistic|percentage|numbers?|figures? in|calculation|assertion|arithmetic)"
     ),
@@ -50,9 +50,9 @@ SPECIAL = {
     "openreview.md": r"openreview|公开评审|独立初审|peer review",
     "revision.md": r"返修|回复评审|回复审稿|答复评审|回复意见|审稿回复|提纲|大纲|段落顺序|rebuttal|response to reviewers|outline",
 }
-DIRECT = (r"图注|图题|图例|函数|公式|代码|算出|计算|算一下|只算|重算|换算|多少|求平均|置信区间|增幅|几个百分点|"
-          r"caption|legend|function|calculat|how (?:many|much)|compute|convert|percentage point|\b(?:python|pandas|code|sql|excel)\b")
-NEGATIVE = (r"不要|无需|不需要|勿|不必|不做|不动|不用|(?<![分区差类])别(?=[把替改写查画动做])|"
+DIRECT = (r"图注|图题|图例|函数|公式|代码|语法错误|编译报错|算出|计算|算一下|只算|重算|换算|多少|求平均|置信区间|增幅|几个百分点|"
+          r"caption|legend|function|calculat|how (?:many|much)|compute|convert|percentage point|\b(?:python|pandas|code|sql|excel|syntax|pseudocode|compiler)\b")
+NEGATIVE = (r"不要|无需|不需要|勿|不必|不做|不动|不用|(?<![分区差类])别(?=[把替改写查画动做让去再提])|"
             r"禁止|暂不|不改|不写|不润色|do not\b|don['’]t\b|without\b|skip\b|no need to\b")
 SPLIT = (r"[,。？！!?；;\n]|\.(?=\s|$)|(?=同时|但|另(?:请|外)|以及(?=[改写核画查审])|并且|"
          r"并(?=[核检修改写润审画查整])|然后|再(?=[核检修改写润审画查整])|只(?:要|需|用|改|查|修|做)|"
@@ -67,7 +67,7 @@ COMBINED = (r"(?:摘要|引言|正文|结论|方法段|结果段|讨论|段落)\
             r"(?:abstract|introduction|conclusion|section|paragraph)\s+and\s+(?:the )?(?:figure |table )?caption|"
             r"caption\s+and\s+(?:the )?(?:abstract|introduction|conclusion|discussion)")
 BACKGROUND = r"^(?:我|我们|这篇|论文|稿件|摘要|结果段|结论|引言)?(?:已(?:经)?|刚|正在|我在)(?:写|改|完成)|\b(?:i|we) (?:have|wrote|am writing|are writing)\b"
-FOLLOWUP = r"润色|改得|改成|重写|替换原文|写成|改为|理顺|译成|给.{0,5}改句|rephrase it|rewrite it|revise it"
+FOLLOWUP = r"重组|改写|润色|改得|改成|重写|替换原文|写成|改为|理顺|译成|给.{0,5}改句|rephrase it|rewrite it|revise it"
 
 
 def prose_target(part, direct, hits):
@@ -75,11 +75,11 @@ def prose_target(part, direct, hits):
         return False
     if not re.search(TOPIC, part):
         return bool(re.search(r"(?:^|请|帮我)审稿(?:$|一下)|全文审[读稿]", part))
-    if not re.search(ACTION, part):
+    if not re.search(ACTION, part) and "提纲" not in part and "大纲" not in part:
         return False
     if re.search(COMBINED, part) or re.search(r"(?:修改|润色|改写|重写).{0,9}(?:段|节|摘要|引言).{0,16}(?:描述|表述|措辞|解释|论述)", part):
         return True
-    if direct or re.search(FORM, part):
+    if direct or re.search(FORM, part) or re.search(r"(?:draw|sketch|plot).{0,16}(?:chart|diagram|figure)", part):
         return False
     if re.search(NARRATIVE, part):
         return True
@@ -111,7 +111,7 @@ def plan(request):
         writing |= prose_target(part, task, hits)
     if not writing and any(re.search(TOPIC, c) for c in clauses):
         writing = any(re.search(FOLLOWUP, c) and not re.search(FORM + "|" + DIRECT, c)
-                      and not re.search(BACKGROUND, c) for c in clauses)
+                      and not re.search(BACKGROUND, c) and not re.search(r"排版|字号|单词|格式", c) for c in clauses)
     if writing:
         files.add("paper-writing.md")
     mode = "writing" if writing else "specialist" if files or direct else "undetermined"

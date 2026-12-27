@@ -196,6 +196,33 @@ class BindingAndChange(unittest.TestCase):
 
 
 
+    def test_reversed_roles_and_limits(self):
+        for source, candidate, expected in [
+            ("The decoder generates paths. The encoder filters them.",
+             "The encoder generates paths. The decoder filters them.", "actor"),
+            ("我们负责训练。张等人负责测试。", "张等人负责训练。我们负责测试。", "actor"),
+            ("At least 4 ms.", "At most 4 ms.", "bound"),
+            ("不少于三次。", "不超过三次。", "bound"),
+            ("Model A has higher accuracy than Model B.", "Model B has higher accuracy than Model A.", "direction"),
+            ("负载达到 5 N。", "负载达到 5 W。", "values"),
+        ]:
+            with self.subTest(candidate=candidate):
+                self.assertIn(expected, checks(source, candidate))
+        self.assertFalse(checks("至少三次。", "不少于三次。"))
+        self.assertFalse(checks("Model A has higher accuracy than Model B.",
+                                "Model B has lower accuracy than Model A."))
+
+    def test_transparent_shortcuts(self):
+        for original, candidate in [
+            ("从40%升至60%。", "从40%升至60%，提升20个百分点。"),
+            ("甲组有15人，乙组有15人。", "甲组和乙组各有15人。"),
+            ("We found 10 ms for A and 20 ms for B.", "We found 20 ms for B and 10 ms for A."),
+        ]:
+            self.assertFalse(checks(original, candidate), (original, candidate))
+        self.assertIn("values", checks("甲组有15人，乙组有15人。", "甲组有15人。"))
+        self.assertIn("percentage_points", checks("从40%升至60%。", "从40%升至60%，提升50个百分点。"))
+
+
 class Release(unittest.TestCase):
     def test_regression(self):
         cases = json.loads((ROOT / "tests/fixtures/v04.json").read_text(encoding="utf8"))
