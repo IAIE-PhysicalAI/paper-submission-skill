@@ -116,6 +116,86 @@ class Edits(unittest.TestCase):
             self.assertNotEqual(cli("check_edit.py", invalid).returncode, 0)
 
 
+class BindingAndChange(unittest.TestCase):
+    def test_act_associations(self):
+        import csv
+        import itertools
+        with (SKILL / "assets/act.csv").open(encoding="utf-8-sig") as f:
+            pairs = [[r["task"], r["success_percent"] + "%"] for r in csv.DictReader(f)]
+        self.assertEqual(len(pairs), 4)
+        def render(items):
+            return "; ".join(f"{label}: {value}" for label, value in items)
+        src = render(pairs)
+        # Reorder entire rows, then keep labels fixed and permute only values.
+        for permutation in itertools.permutations(pairs):
+            faithful = render(permutation)
+            candidates = [[label, row[1]] for (label, _), row in zip(pairs, permutation)]
+            swapped = render(candidates)
+            result = review(dict(original=src, candidate=faithful, bindings=pairs))
+            self.assertEqual(result["status"], "no_flag", result)
+            bad = review(dict(original=src, candidate=swapped, bindings=pairs))
+            expected = {name for (name, v), (_, obs) in zip(pairs, candidates) if v != obs}
+            flagged = {i["label"] for i in bad["issues"] if i["check"] == "binding"}
+            self.assertEqual(flagged, expected)
+
+    def test_binding_validation(self):
+        for rows in (None, [1], [["A", 3]], [["A", "50%"], ["A", "60%"]],
+                     [["B", ""]], [["C", "5/0"]], [["A", "words"]]):
+            with self.assertRaises(ValueError):
+                review(dict(original="A: 50%", candidate="A: 50%", bindings=rows))
+        for txt in ("Absent", "AA: 50%", "A: 20%, A: 50%", "A: 50% or 30%"):
+            result = review(dict(original=txt, candidate=txt, bindings=[["A", "50%"]]))
+            self.assertIn("binding_unresolved", {i["check"] for i in result["issues"]})
+
+    def test_bindings_cli_and_prior_error(self):
+        wrong = "Model [1] was 10 ms. Model [2] was 30 ms."
+        data = dict(original=wrong, candidate=wrong, bindings=[["Model [1]", "30 ms"], ["Model [2]", "10 ms"]])
+        output = cli("check_edit.py", json.dumps(data))
+        self.assertEqual(output.returncode, 0, output.stderr)
+        self.assertEqual([i["check"] for i in json.loads(output.stdout)["issues"]], ["binding", "binding"])
+
+    def test_relative(self):
+        for x, y, ok in [("40", "50", "25"), ("90", "60", "33.3"), ("1.5", "2", "33.33")]:
+            src = f"从{x}%到{y}%"
+            self.assertEqual(checks(src, src + f"，相对变化{ok}%"), set())
+            self.assertIn("relative_change", checks(src, src + "，相对变化1%"))
+        x = "从0到12，相对增加20%。"
+        self.assertIn("relative_undefined", checks(x, x))
+        text = "The rate rose from 10% to 12%."
+        self.assertNotIn("relative_change", checks(text, "A relative increase of 20%."))
+        self.assertIn("relative_change", checks(text, "A relative increase of 2%."))
+        self.assertIn("change_direction", checks(text, "A decrease of 2 percentage points."))
+        self.assertNotIn("relative_change", checks("甲 20%，乙 30%。", "相对提升2%。"))
+
+    def test_objects(self):
+        self.assertIn("association", checks("A 20%，B 50%。", "A 50%，B 20%。"))
+        self.assertFalse(checks("A 20%，B 50%。", "B 50%，A 20%。"))
+        self.assertIn("association", checks("A and B scored 4 and 8, respectively.",
+                                             "A and B scored 8 and 4, respectively."))
+        self.assertIn("reversed_endpoints", checks("从20秒到40秒", "从40秒到20秒"))
+        self.assertIn("direction", checks("A 高于 B。", "B 高于 A。"))
+        self.assertFalse(checks("A 高于 B。", "B 低于 A。"))
+        self.assertIn("values", checks("响应时间为20 ms", "响应时间为20 ns"))
+
+    def test_authorship_and_certainty(self):
+        self.assertIn("actor", checks("We trained it. Lee et al. evaluated it.",
+                                      "We evaluated it. Lee et al. trained it."))
+        self.assertFalse(checks("We trained it. Lee et al. evaluated it.",
+                                "Lee et al. evaluated it. We trained it."))
+        self.assertIn("certainty", checks("Control may improve.", "Control improves."))
+        self.assertIn("source", checks("刘明认为动作可预测。", "本文认为动作可预测。"))
+        self.assertIn("significance", checks("准确率上升。", "准确率显著上升。"))
+
+    def test_route_scope(self):
+        for q in ("只审查论文的格式，不用润色。", "只改图题的语法，不改正文。",
+                  "Only check the citations, do not revise the abstract."):
+            self.assertEqual(plan(q)["mode"], "specialist", q)
+        for q in ("Review the manuscript for causal claims.", "帮我修改方法段中关于代码的描述。",
+                  "请润色摘要和图注。", "帮我规划开题报告提纲。"):
+            self.assertEqual(plan(q)["mode"], "writing", q)
+
+
+
 class Release(unittest.TestCase):
     def test_regression(self):
         cases = json.loads((ROOT / "tests/fixtures/v04.json").read_text(encoding="utf8"))

@@ -7,26 +7,26 @@ from collections import Counter
 from fractions import Fraction
 
 if __package__:
-    from .claim_checks import bindings, inspect_pairs, percent_checks, values
+    from .claim_checks import bindings, inspect_pairs, numeric_checks
 else:
-    from claim_checks import bindings, inspect_pairs, percent_checks, values
+    from claim_checks import bindings, inspect_pairs, numeric_checks
 
 AUTHOR = r"我们|咱们|\b(?:we|our|ours)\b"
 LIMIT = (r"未(?:做|进行|实施|施加|测量|测|改变|观察|能|验证)|没有|并非|仅限|不支持|"
          r"\b(?:without|no|not|never|only|didn't|cannot)\b")
-SCOPE = r"所有|全部|每(?:一)?(?:个|组|类|种|项)|均(?:可|有|能|与|为|比较)|普遍|任何|全国|各个|一切|无论|\b(?:all|every|always|universal\w*)\b"
-CAUSAL = (r"驱动|导致|造成|决定了|促成|引发|使得|使.{1,20}(?:提高|提升|降低|减少|增加)|独自贡献|证明.{0,18}(?:提高|提升|降低|减少|增加)|归因于|证明.{0,9}因果|"
-          r"\b(?:causes?|caused|causing|drives?|driven|drove|driving|determines?|leads? to|led to|results? in|responsible for)\b")
+SCOPE = r"所有|全部|任意|每(?:一)?(?:个|组|类|种|项)|均(?:可|有|能|与|为|比较)|普遍|任何|全国|各个|一切|无论|\b(?:all|every|always|universal\w*)\b"
+CAUSAL = (r"驱动|导致|造成|引起|致使|决定了|促成|引发|决定着|直接控制|使得|使.{1,20}(?:提高|提升|降低|减少|增加)|独自贡献|证明.{0,18}(?:提高|提升|降低|减少|增加)|归因于|证明.{0,9}因果|"
+          r"\b(?:causes?|caused|induces?|induced|triggers?|triggered|causing|drives?|driven|drove|driving|determines?|leads? to|led to|results? in|responsible for)\b")
 ASSOCIATION = (r"自愿|横断面|同步|共变|正相关|负相关|相关性|一起变化|随.{0,8}变化|相关(?!工作|方法|研究)|伴随|观察性|相关联|"
                r"\b(?:correlat\w*|associat\w*|observational|co.var\w*)\b")
 NO_INTERVENTION = (r"(?:没有|未|无|没做|不曾).{0,12}(?:干预|操纵|主动改变)|"
                    r"\b(?:without|no|not|never).{0,28}\b(?:interven\w*|manipulat\w*)")
-DENIAL = (r"(?:不能|无法|尚不足|并非|未能|未证明|不能说明|不一定|不代表|不足以|不支持|是否|"
+DENIAL = (r"(?:不能|无法|尚不足|并非|未能|未证明|不能说明|不可据此|不能据此|不意味着|不一定|不代表|不足以|不支持|是否|"
           r"\b(?:not|no|cannot|without|whether|insufficient)\b)[^，,；;。.!?]{0,30}$")
-RESTRICT = r"实验室|室内|仿真|模拟器|一条|某市|只测|仅|只(?:与|有|比较|对|用|包含|在|测试|提供|针对)|部分|其余|另外|\b(?:only|subset|remaining|except)\b"
+RESTRICT = r"实验室|室内|仿真|模拟器|所测|一条|某市|只测|仅|只(?:与|有|比较|对|用|包含|在|测试|提供|针对)|部分|其余|另外|\b(?:only|subset|remaining|except|simulated|simulation)\b"
 ATTRIBUTION = (r"\b[A-Z][a-zA-Z-]+(?: et al\.?|\s*等)|[一-龥]{1,4}等(?:人)?(?=在|报告|提出|发现|指出|训练|验证|测试|测量)|"
                r"\\cite[a-zA-Z]*\{[^}]+\}|\[\d+(?:[-, ]+\d+)*\]")
-STAGE = r"计划|预期|将(?:在|要|对|测|评)|拟(?:在|对|用)|尚待|\b(?:plan|intend|will|propose|expect)\b"
+STAGE = r"计划|预期|拟议|将于|将(?:在|要|对|测|评)|拟(?:在|对|用)|尚待|\b(?:plan|intend|will|propose|expect)\b"
 SENTENCE = re.compile(r".+?(?:[。！？!?；;]|\.(?=\s|$)|$)", re.S)
 
 
@@ -80,10 +80,6 @@ def review(data):
     for name, pattern in [("limitation", LIMIT), ("planned", STAGE), ("intervention", NO_INTERVENTION)]:
         if has(pattern, src) and not has(pattern, dst):
             warn(name)
-    before, after = values(src), values(dst)
-    if before != after:
-        warn("values", removed=sorted((before - after).elements()), added=sorted((after - before).elements()))
-
     # Highlight risky claims even if a generator repeated the source unchanged.
     for i, sentence in enumerate(SENTENCE.findall(dst), 1):
         if positive(CAUSAL, sentence) and (has(NO_INTERVENTION, src) or has(ASSOCIATION, src)
@@ -92,9 +88,11 @@ def review(data):
         if positive(SCOPE, sentence) and (has(RESTRICT, src) or not positive(SCOPE, src)):
             warn("scope", sentence=i)
     inspect_pairs(src, dst, warn)
-    percent_checks(src, dst, warn)
+    numeric_checks(src, dst, warn)
     bindings(data.get("bindings", []), dst, warn)
     result = {"status": "review" if issues else "no_flag", "issues": issues}
+    if issues and all(i["check"] == "author" for i in issues):
+        result["note"] = "Check first-person preference and attribution. A voice change alone is not a factual error."
     # Never silently replace the candidate. Offer a contiguous source excerpt
     # only when a final, unsupported inference can be reviewed separately.
     sentences = list(SENTENCE.finditer(data["original"]))
